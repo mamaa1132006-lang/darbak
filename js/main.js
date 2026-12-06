@@ -1,0 +1,305 @@
+/* ══════════════════════════════════════════════════════════
+   دربك للنقل — الجافاسكربت المشتركة (css/style.css واحد لكل الصفحات)
+   1) ثوابت وأدوات · 2) البيانات · 3) عرض المحتوى (الرئيسية)
+   4) الموجّه · 5) فلترة الأسطول · 6) الأسئلة الشائعة
+   7) القائمة الجانبية · 8) اللغة (القاموس في js/i18n.js) (القاموس في js/i18n.js) · 9) صفحة الحجز
+   ══════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════
+   دربك للنقل — الجافاسكربت (منظّمة في أقسام)
+   1) ثوابت وأدوات · 2) البيانات · 3) عرض المحتوى
+   4) الموجّه بين الصفحات · 5) فلترة الأسطول · 6) الأسئلة الشائعة · 7) القائمة الجانبية · 8) اللغة (القاموس في js/i18n.js)
+   ══════════════════════════════════════════════════════════ */
+
+/* ── 1) ثوابت وأدوات ── */
+var WA_NUMBER = "966546301944";
+function waLink(msg){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg); }
+var WA_ICON = '<svg viewBox="0 0 24 24" width="17" height="17" style="fill:currentColor;vertical-align:-3px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.3.8-1.7 1.6-2.4 1.6-.6.1-1.4.2-4.6-1-3.9-1.6-6.4-5.5-6.6-5.8-.2-.3-1.6-2.1-1.6-4s.9-2.8 1.3-3.2c.4-.4.8-.5 1-.5h.8c.2 0 .6-.1.9.7l1.3 3.1c.1.3.1.6-.1.9l-.6.9-.6.6c.7 1.2 1.6 2 2.7 2.6l.9-.9c.3-.3.6-.2.9-.1l3 1.5c.3.2.5.3.6.5 0 .1 0 .7-.4 1.3z"/></svg>';
+var ICONS = {
+  plane: '<svg class="ic" viewBox="0 0 24 24"><path d="M3 11l18-6-6 16-2.5-6.5L6 12z"/></svg>',
+  swap:  '<svg class="ic" viewBox="0 0 24 24"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></svg>',
+  pin:   '<svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>'
+};
+
+/* ── 2) البيانات (نفس بيانات الموقع الأصلي) ── */
+var ROUTES = [
+  "من مطار جدة إلى مكة والعكس",
+  "من جدة إلى مكة والعكس",
+  "من مطار الطائف إلى مكة والعكس",
+  "من مكة إلى محطة القطار والعكس",
+  "من الطائف إلى مكة والعكس",
+  "من مطار المدينة إلى مكة والعكس",
+  "مسار مخصص"
+];
+
+function routeLabel(ar){
+  var i = ROUTES.indexOf(ar);
+  return i > -1 ? ROUTES_EN[i] : ar;
+}
+
+var FLEET = [
+  {name:"Toyota Camry 2025",          ar:"تويوتا كامري",   desc:"سيارة فاخرة للأفراد",     cat:"sedan", tag:"سيدان",       img:"assets/camry.jpg"},
+  {name:"Land Cruiser 2025",          ar:"لاند كروزر",     desc:"سيارة دفع رباعي فاخرة",   cat:"suv",   tag:"دفع رباعي",   img:"assets/land-cruiser.jpg"},
+  {name:"Mercedes S-Class 2025",      ar:"مرسيدس S-Class", desc:"الفخامة القصوى",          cat:"sedan", tag:"سيدان فاخرة", img:"assets/mercedes-s-class.jpg"},
+  {name:"Lexus LS 2025",              ar:"لكزس LS",        desc:"سيارة فاخرة مريحة",       cat:"sedan", tag:"سيدان",       img:"assets/lexus-ls.jpg"},
+  {name:"Toyota Hiace 2025",          ar:"تويوتا هايس",    desc:"فان للعائلات والمجموعات", cat:"van",   tag:"فان",         img:"assets/hiace.jpg"},
+  {name:"GMC Yukon 2025",             ar:"جي إم سي يوكن",  desc:"سيارة عائلية فاخرة",      cat:"suv",   tag:"عائلية",      img:"assets/gmc-yukon.jpg"},
+  {name:"Hyundai Staria 2025",        ar:"هيونداي ستاريا", desc:"مساحة واسعة وراحة",       cat:"van",   tag:"فان",         img:"assets/hyundai-staria.jpg"},
+  {name:"Ford Taurus 2025",           ar:"فورد توروس",     desc:"سيارة أنيقة ومريحة",      cat:"sedan", tag:"سيدان",       img:"assets/ford-taurus.jpg"},
+  {name:"Lexus LX 570 2025",          ar:"لكزس LX 570",    desc:"قمة الفخامة والراحة",     cat:"suv",   tag:"دفع رباعي",   img:"assets/lexus-lx-570.jpg"},
+  {name:"Mercedes-Benz V-Class 2025", ar:"مرسيدس V-Class", desc:"فان فاخر للإيجار",        cat:"van",   tag:"فان فاخر",    img:"assets/mercedes-v-class.jpg"},
+  {name:"Toyota Crown 2025",          ar:"تويوتا كراون",   desc:"أناقة يابانية",           cat:"sedan", tag:"سيدان",       img:"assets/toyota-crown.jpg"}
+];
+
+/* ── 3) عرض المحتوى ── */
+if (document.getElementById("routesGrid")) document.getElementById("routesGrid").innerHTML = ROUTES.map(function(r, i){
+  var ic = (i === ROUTES.length - 1) ? ICONS.pin : (r.indexOf("مطار") > -1 ? ICONS.plane : ICONS.swap);
+  return '<article class="card route">' +
+    '<div class="r-top"><span class="icon-box">' + ic + '</span><h3>' + r + '</h3></div>' +
+    '<p>سيارة VIP حديثة 2025 مع سائق محترف — السعر متفق عليه مسبقًا.</p>' +
+    '<div class="r-actions">' +
+      '<a class="r-book" href="booking.html?route=' + encodeURIComponent(r) + '">احجز الآن</a>' +
+      '<a class="r-wa" target="_blank" rel="noopener" href="' + waLink("مرحبًا، أرغب بحجز رحلة: " + r) + '">واتساب</a>' +
+    '</div></article>';
+}).join("");
+
+if (document.getElementById("fleetGrid")) document.getElementById("fleetGrid").innerHTML = FLEET.map(function(c){
+  return '<article class="card car" data-cat="' + c.cat + '">' +
+    '<div class="photo"><img src="' + c.img + '" alt="' + c.ar + ' 2025 — ' + c.desc + '" loading="lazy" /></div>' +
+    '<div class="c-body"><span class="c-tag">' + c.tag + '</span>' +
+    '<h3>' + c.name + '</h3><p>' + c.desc + ' · مع سائق محترف</p>' +
+    '<a class="book-link" href="booking.html?car=' + encodeURIComponent(c.name) + '">احجز هذه السيارة ←</a>' +
+    '</div></article>';
+}).join("");
+
+/* ── 4) الموجّه: الصفحة الرئيسية فقط (#/home) ──
+   الحجز صفحة مستقلة حقيقية منفصلة (booking.html) تُفتح برابط مباشر من كل أزرار الحجز،
+   ورابط الفنادق #/hotels محفوظ لصفحتها المنفصلة القادمة */
+var PAGES = {
+  home:   {el:"page-home",   title:"دربك للنقل | نقل فاخر جدة مكة المدينة 2025 | سيارات VIP مع سائق",
+           desc:"دربك للنقل — خدمة نقل فاخر وآمن بين جدة ومكة والمدينة والطائف والمطارات بسيارات VIP حديثة موديل 2025 وسائقين محترفين. حجز فوري عبر واتساب، خدمة 24/7."},
+};
+var pendingScroll = "";   /* قسم في الرئيسية مطلوب التمرير إليه بعد فتحها */
+var firstRender   = true; /* أول عرض عند فتح الموقع: بدون نقل التركيز */
+
+function currentPage(){
+  var h = location.hash.replace(/^#\/?/, "").split("/")[0];
+  return PAGES[h] ? h : "home";
+}
+
+function renderPage(){
+  var name = currentPage();
+  Object.keys(PAGES).forEach(function(k){
+    var el = document.getElementById(PAGES[k].el);
+    if (!el) return;
+    var on = (k === name);
+    el.classList.toggle("active", on);
+    el.hidden = !on;
+    el.setAttribute("aria-hidden", on ? "false" : "true");
+  });
+  document.querySelectorAll("[data-nav]").forEach(function(a){
+    a.classList.toggle("on", a.getAttribute("data-nav") === name);
+  });
+  var en = (typeof currentLang !== "undefined" && currentLang === "en" && typeof PAGES_EN !== "undefined" && PAGES_EN[name]);
+  document.title = en ? PAGES_EN[name].title : PAGES[name].title;
+  document.getElementById("metaDesc").setAttribute("content", en ? PAGES_EN[name].desc : PAGES[name].desc);
+  if (name === "home" && pendingScroll) {
+    var target = document.getElementById(pendingScroll);
+    pendingScroll = "";
+    if (target) { target.scrollIntoView({behavior:"smooth"}); return; }
+  }
+  window.scrollTo(0, 0);
+  if (!firstRender) {
+    var pageEl = document.getElementById(PAGES[name].el);
+    var title = pageEl.querySelector(".page-title");
+    if (title) title.focus({preventScroll:true});
+  }
+  firstRender = false;
+}
+
+window.addEventListener("hashchange", renderPage);
+
+/* روابط أقسام الرئيسية: تمرير داخل الصفحة إن وُجد القسم،
+   وإلا الانتقال إلى darbak.site.html#القسم */
+document.querySelectorAll("[data-scroll]").forEach(function(a){
+  a.addEventListener("click", function(e){
+    e.preventDefault();
+    var id = a.getAttribute("data-scroll");
+    var target = document.getElementById(id);
+    if (target) { target.scrollIntoView({behavior:"smooth"}); return; }
+    location.href = "darbak.site.html#" + id;
+  });
+});
+
+/* ── 5) فلترة الأسطول ── */
+var filterBtns = document.querySelectorAll(".filters button");
+filterBtns.forEach(function(btn){
+  btn.addEventListener("click", function(){
+    filterBtns.forEach(function(b){ b.classList.remove("on"); });
+    btn.classList.add("on");
+    var f = btn.getAttribute("data-filter");
+    document.querySelectorAll(".car").forEach(function(card){
+      card.classList.toggle("hide", f !== "all" && card.getAttribute("data-cat") !== f);
+    });
+  });
+});
+
+/* ── 6) الأسئلة الشائعة: سؤال واحد مفتوح فقط في كل مرة ── */
+var faqItems = document.querySelectorAll(".faq details");
+faqItems.forEach(function(item){
+  item.addEventListener("toggle", function(){
+    if (!item.open) return;
+    faqItems.forEach(function(other){
+      if (other !== item) other.open = false;
+    });
+  });
+});
+
+/* ── 7) القائمة الجانبية: فتح وإغلاق ── */
+var drawer    = document.getElementById("sideDrawer");
+var overlay   = document.getElementById("drawerOverlay");
+var menuBtn   = document.getElementById("menuBtn");
+var drawerBtn = document.getElementById("drawerClose");
+function setDrawer(open){
+  drawer.classList.toggle("open", open);
+  overlay.classList.toggle("show", open);
+  drawer.setAttribute("aria-hidden", open ? "false" : "true");
+  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  document.body.style.overflow = open ? "hidden" : "";
+  if (open) drawerBtn.focus(); else menuBtn.focus();
+}
+if (menuBtn) menuBtn.addEventListener("click", function(){ setDrawer(true); });
+drawerBtn.addEventListener("click", function(){ setDrawer(false); });
+overlay.addEventListener("click", function(){ setDrawer(false); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") setDrawer(false); });
+drawer.querySelectorAll("a").forEach(function(a){
+  a.addEventListener("click", function(){ setDrawer(false); });
+});
+
+/* ── 8) زر تغيير اللغة: عربي ⇄ English ──
+   يبدّل اتجاه الصفحة (RTL/LTR) ونصوص الواجهة كلها عبر قاموس ترجمة،
+   دون تغيير بيانات التواصل أو أسماء المسارات والسيارات. */
+var currentLang = "ar";
+var I18N_REV = {};
+Object.keys(I18N).forEach(function(k){ I18N_REV[I18N[k]] = k; });
+
+function swapTexts(dict){
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  var nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    var key = n.nodeValue.trim();
+    if (dict[key]) n.nodeValue = dict[key];
+  });
+}
+function applyLang(lang){
+  if (lang === currentLang) return;
+  swapTexts(lang === "en" ? I18N : I18N_REV);
+  currentLang = lang;
+  document.documentElement.lang = (lang === "en") ? "en" : "ar";
+  document.documentElement.dir  = (lang === "en") ? "ltr" : "rtl";
+  document.getElementById("langLabel").textContent = (lang === "en") ? "عربي" : "EN";
+  document.getElementById("langToggle").setAttribute("aria-label",
+    (lang === "en") ? "التبديل إلى العربية" : "Switch language to English");
+  var fNameEl = document.getElementById("fName");
+  if (fNameEl) fNameEl.setAttribute("placeholder",
+    (lang === "en") ? "e.g. Mohammed Abdullah" : "مثال: محمد عبدالله");
+  if (document.getElementById("page-home")) {
+    var name = currentPage();
+    document.title = (lang === "en") ? PAGES_EN[name].title : PAGES[name].title;
+    document.getElementById("metaDesc").setAttribute("content",
+      (lang === "en") ? PAGES_EN[name].desc : PAGES[name].desc);
+  }
+  /* صفحة الحجز: ترجمة شريط المسار المختار وملخص الرحلة مع اللغة */
+  if (typeof window.setRouteChip === "function") window.setRouteChip();
+  if (typeof window.updateBookSummary === "function") window.updateBookSummary();
+}
+var _lt = document.getElementById("langToggle");
+if (_lt) _lt.addEventListener("click", function(){
+  applyLang(currentLang === "ar" ? "en" : "ar");
+});
+
+/* تشغيل الموجّه عند فتح الصفحة */
+renderPage();
+
+/* يعمل هذا القسم فقط في booking.html */
+(function(){
+  if (!document.getElementById("bookForm")) return;
+/* ── 9) صفحة الحجز: قائمة السيارات · تعبئة الاختيار القادم من الرئيسية (route/car) · إرسال الحجز عبر واتساب ── */
+
+var CARS = ["Toyota Camry 2025","Land Cruiser 2025","Mercedes S-Class 2025","Lexus LS 2025","Toyota Hiace 2025","GMC Yukon 2025","Hyundai Staria 2025","Ford Taurus 2025","Lexus LX 570 2025","Mercedes-Benz V-Class 2025","Toyota Crown 2025"];
+var carSel = document.getElementById("fCar");
+carSel.innerHTML = '<option value="">اختر السيارة</option>' + CARS.map(function(c){ return '<option>' + c + '</option>'; }).join("");
+
+var params = new URLSearchParams(location.search);
+var route = params.get("route") || "";
+var car = params.get("car") || "";
+function setRouteChip(){
+  if (!route) return;
+  var chip = document.getElementById("routeChip");
+  chip.textContent = (currentLang === "en" ? "Selected route from the homepage: " : "المسار المختار من الرئيسية: ")
+    + (currentLang === "en" ? routeLabel(route) : route);
+  chip.classList.add("show");
+}
+if (route) setRouteChip();
+window.setRouteChip = setRouteChip;
+if (car) carSel.value = car;
+
+/* صورة السيارة أعلى النموذج + ملخص الرحلة المباشر — صور الأسطول الموجودة فقط */
+var bookImg = document.getElementById("bookCarImg");
+function carImgFor(name){
+  var found = null;
+  FLEET.forEach(function(c){ if (c.name === name) found = c; });
+  return found ? found.img : "assets/mercedes-s-class.jpg";
+}
+function updateBookPhoto(){
+  if (!bookImg) return;
+  var v = carSel.value;
+  bookImg.src = carImgFor(v);
+  bookImg.alt = (v || "مرسيدس S-Class 2025") + " — سيارة فاخرة للحجز مع دربك";
+}
+var sumIds = {sumFrom:"fFrom", sumTo:"fTo", sumDate:"fDate", sumTime:"fTime", sumCar:"fCar", sumPax:"fPax"};
+function updateSummary(){
+  Object.keys(sumIds).forEach(function(sumId){
+    var el = document.getElementById(sumId);
+    var src = document.getElementById(sumIds[sumId]);
+    if (el && src) el.textContent = src.value ? (currentLang === "en" ? (I18N[src.value] || src.value) : src.value) : "—";
+  });
+}
+window.updateBookSummary = updateSummary;
+["fFrom","fTo","fDate","fTime","fCar","fPax"].forEach(function(id){
+  var el = document.getElementById(id);
+  if (el) el.addEventListener("change", function(){ updateSummary(); updateBookPhoto(); });
+});
+updateSummary();
+updateBookPhoto();
+
+document.getElementById("bookForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var v = function(id){ return document.getElementById(id).value.trim(); };
+  var name = v("fName"), phone = v("fPhone"), from = v("fFrom"), to = v("fTo"),
+      date = v("fDate"), time = v("fTime"), pax = v("fPax"), carVal = v("fCar"), type = v("fType");
+  var err = document.getElementById("formErr");
+  if (!name || !phone || !from || !to || !date || !time) {
+    err.style.display = "block";
+    err.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  err.style.display = "none";
+  var lines = [
+    "طلب حجز جديد — دربك للنقل",
+    "——————————",
+    "الاسم الكامل: " + name,
+    "رقم الجوال: " + phone,
+    "من مدينة: " + from,
+    "إلى مدينة: " + to,
+    "تاريخ الرحلة: " + date,
+    "وقت الرحلة: " + time,
+    "عدد المسافرين: " + pax,
+    "نوع السيارة: " + (carVal || "غير محدد"),
+    "نوع الرحلة: " + type
+  ];
+  if (route) lines.push("المسار المطلوب: " + route);
+  window.open(waLink(lines.join("\n")), "_blank");
+});
+})();
