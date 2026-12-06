@@ -16,7 +16,7 @@ var ROUTES_EN = [
 ];
 
 var PAGES_EN = {
-  home:   {title:"Darbak Transport | Luxury Transport Jeddah Makkah Madinah 2025 | VIP Cars with Driver",
+  home:   {title:"Darbak Luxury Travel Jeddah Makkah Madinah | VIP Cars with Driver",
            desc:"Darbak Transport — luxury, safe transport between Jeddah, Makkah, Madinah, Taif and the airports in modern 2025 VIP cars with professional drivers. Instant booking via WhatsApp, 24/7 service."},
 };
 
