@@ -3,21 +3,28 @@
 
   <url>
     <loc>https://darbak.site/</loc>
-    <lastmod>2025-12-25</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://darbak.site/hotels.html</loc>
-    <lastmod>2025-12-25</lastmod>
+    <loc>https://darbak.site/darbak.site.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://darbak.site/booking.html</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://darbak.site/book.html</loc>
-    <lastmod>2025-12-25</lastmod>
+    <loc>https://darbak.site/hotels.html</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
