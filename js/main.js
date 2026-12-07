@@ -86,9 +86,34 @@ if (document.getElementById("fleetGrid")) document.getElementById("fleetGrid").i
 var PAGES = {
   home:   {el:"page-home",   title:"دربك للنقل VIP 2026 | سفر فاخر بين جدة ومكة والمدينة مع سائق خاص",
            desc:"دربك للنقل — نقل VIP وسائق خاص 2026 بين جدة ومكة والمدينة والطائف والمطارات، توصيل مطار جدة، سيارات فاخرة حديثة، حجز فوري عبر واتساب، خدمة 24/7."},
+  "jeddah-to-makkah": {title:"توصيل مطار جدة إلى مكة 2026 | نقل VIP مع سائق خاص — دربك",
+           desc:"توصيل مطار جدة إلى مكة بسيارة VIP 2026 مع سائق خاص، استقبال في المطار ومتابعة الرحلات، حجز فوري عبر واتساب مع دربك للنقل، خدمة 24/7."},
+  "makkah-to-madinah": {title:"النقل بين مكة والمدينة 2026 | سيارات VIP مع سائق — دربك",
+           desc:"نقل VIP بين مكة والمدينة 2026 بسيارات فاخرة مع سائق خاص، رحلة مريحة بين الحرمين، حجز فوري عبر واتساب، خدمة 24/7."},
+  "taif-airport-transfer": {title:"توصيل مطار الطائف إلى مكة 2026 | نقل VIP مع سائق — دربك",
+           desc:"توصيل مطار الطائف إلى مكة 2026 بسيارة VIP مع سائق خاص للعائلات والمجموعات، استقبال في المطار، حجز عبر واتساب، خدمة 24/7."},
+  "fleet": {title:"أسطول سيارات VIP 2026 جدة مكة المدينة | دربك للنقل",
+           desc:"أسطول دربك 2026: 11 سيارة VIP فاخرة مع سائق خاص بين جدة ومكة والمدينة، سيدان ودفع رباعي وفان عائلي، حجز فوري عبر واتساب."},
+  "hajj-umrah-transport": {title:"خدمات الحج والعمرة 2026 | نقل VIP مكة المدينة — دربك",
+           desc:"نقل الحجاج والمعتمرين 2026 بسيارات VIP مع سائق خاص بين مكة والمدينة والمطارات، متابعة رحلات وواي فاي، حجز عبر واتساب، خدمة 24/7."},
+  "hotels": {title:"حجز فنادق مكة والمدينة 2026 مع توصيل VIP | دربك للنقل",
+           desc:"احجز إقامتك في أفضل فنادق مكة المكرمة والمدينة المنورة القريبة من الحرم لعام 2026 مع خدمة الاستقبال والتوصيل بسيارات VIP خاصة من دربك."},
+  "booking": {title:"حجز نقل VIP 2026 | جدة مكة المدينة مع سائق خاص — دربك",
+           desc:"احجز نقل VIP 2026 مع سائق خاص بين جدة ومكة والمدينة والطائف والمطارات — توصيل مطار جدة، عبّئ النموذج وسيصلك التأكيد عبر واتساب، خدمة 24/7."},
 };
 var pendingScroll = "";   /* قسم في الرئيسية مطلوب التمرير إليه بعد فتحها */
 var firstRender   = true; /* أول عرض عند فتح الموقع: بدون نقل التركيز */
+
+/* مفتاح الصفحة من مسار الرابط (للصفحات المستقلة غير الرئيسية) */
+function pageKeyFromPath(){
+  var p = location.pathname.replace(/\/+$/, "") || "/";
+  var map = {"/":"home", "/jeddah-to-makkah":"jeddah-to-makkah",
+    "/makkah-to-madinah":"makkah-to-madinah", "/taif-airport-transfer":"taif-airport-transfer",
+    "/fleet":"fleet", "/hajj-umrah-transport":"hajj-umrah-transport",
+    "/hotels":"hotels", "/hotels.html":"hotels",
+    "/booking.html":"booking", "/book.html":"booking"};
+  return map[p] || "home";
+}
 
 function currentPage(){
   var h = location.hash.replace(/^#\/?/, "").split("/")[0];
@@ -213,11 +238,12 @@ function applyLang(lang){
   var fNameEl = document.getElementById("fName");
   if (fNameEl) fNameEl.setAttribute("placeholder",
     (lang === "en") ? "e.g. Mohammed Abdullah" : "مثال: محمد عبدالله");
-  if (document.getElementById("page-home")) {
-    var name = currentPage();
-    document.title = (lang === "en") ? PAGES_EN[name].title : PAGES[name].title;
-    document.getElementById("metaDesc").setAttribute("content",
-      (lang === "en") ? PAGES_EN[name].desc : PAGES[name].desc);
+  /* ترجمة عنوان الصفحة ووصفها: الرئيسية عبر الموجّه، وباقي الصفحات عبر مسار الرابط */
+  var _name = document.getElementById("page-home") ? currentPage() : pageKeyFromPath();
+  if (PAGES[_name] && PAGES_EN[_name]) {
+    document.title = (lang === "en") ? PAGES_EN[_name].title : PAGES[_name].title;
+    var _md = document.getElementById("metaDesc");
+    if (_md) _md.setAttribute("content", (lang === "en") ? PAGES_EN[_name].desc : PAGES[_name].desc);
   }
   /* صفحة الحجز: ترجمة شريط المسار المختار وملخص الرحلة مع اللغة */
   if (typeof window.setRouteChip === "function") window.setRouteChip();
