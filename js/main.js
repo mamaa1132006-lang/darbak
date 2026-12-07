@@ -32,23 +32,30 @@ var ROUTES = [
   "مسار مخصص"
 ];
 
+var ROUTE_PAGES = {
+  "من مطار جدة إلى مكة والعكس": "/jeddah-to-makkah/",
+  "من جدة إلى مكة والعكس": "/jeddah-to-makkah/",
+  "من مطار الطائف إلى مكة والعكس": "/taif-airport-transfer/",
+  "من الطائف إلى مكة والعكس": "/taif-airport-transfer/"
+};
+
 function routeLabel(ar){
   var i = ROUTES.indexOf(ar);
   return i > -1 ? ROUTES_EN[i] : ar;
 }
 
 var FLEET = [
-  {name:"Toyota Camry 2025",          ar:"تويوتا كامري",   desc:"سيارة فاخرة للأفراد",     cat:"sedan", tag:"سيدان",       img:"assets/camry.jpg"},
-  {name:"Land Cruiser 2025",          ar:"لاند كروزر",     desc:"سيارة دفع رباعي فاخرة",   cat:"suv",   tag:"دفع رباعي",   img:"assets/land-cruiser.jpg"},
-  {name:"Mercedes S-Class 2025",      ar:"مرسيدس S-Class", desc:"الفخامة القصوى",          cat:"sedan", tag:"سيدان فاخرة", img:"assets/mercedes-s-class.jpg"},
-  {name:"Lexus LS 2025",              ar:"لكزس LS",        desc:"سيارة فاخرة مريحة",       cat:"sedan", tag:"سيدان",       img:"assets/lexus-ls.jpg"},
-  {name:"Toyota Hiace 2025",          ar:"تويوتا هايس",    desc:"فان للعائلات والمجموعات", cat:"van",   tag:"فان",         img:"assets/hiace.jpg"},
-  {name:"GMC Yukon 2025",             ar:"جي إم سي يوكن",  desc:"سيارة عائلية فاخرة",      cat:"suv",   tag:"عائلية",      img:"assets/gmc-yukon.jpg"},
-  {name:"Hyundai Staria 2025",        ar:"هيونداي ستاريا", desc:"مساحة واسعة وراحة",       cat:"van",   tag:"فان",         img:"assets/hyundai-staria.jpg"},
-  {name:"Ford Taurus 2025",           ar:"فورد توروس",     desc:"سيارة أنيقة ومريحة",      cat:"sedan", tag:"سيدان",       img:"assets/ford-taurus.jpg"},
-  {name:"Lexus LX 570 2025",          ar:"لكزس LX 570",    desc:"قمة الفخامة والراحة",     cat:"suv",   tag:"دفع رباعي",   img:"assets/lexus-lx-570.jpg"},
-  {name:"Mercedes-Benz V-Class 2025", ar:"مرسيدس V-Class", desc:"فان فاخر للإيجار",        cat:"van",   tag:"فان فاخر",    img:"assets/mercedes-v-class.jpg"},
-  {name:"Toyota Crown 2025",          ar:"تويوتا كراون",   desc:"أناقة يابانية",           cat:"sedan", tag:"سيدان",       img:"assets/toyota-crown.jpg"}
+  {name:"Toyota Camry 2026",          ar:"تويوتا كامري",   desc:"سيارة فاخرة للأفراد",     cat:"sedan", tag:"سيدان",       img:"assets/camry.jpg"},
+  {name:"Land Cruiser 2026",          ar:"لاند كروزر",     desc:"سيارة دفع رباعي فاخرة",   cat:"suv",   tag:"دفع رباعي",   img:"assets/land-cruiser.jpg"},
+  {name:"Mercedes S-Class 2026",      ar:"مرسيدس S-Class", desc:"الفخامة القصوى",          cat:"sedan", tag:"سيدان فاخرة", img:"assets/mercedes-s-class.jpg"},
+  {name:"Lexus LS 2026",              ar:"لكزس LS",        desc:"سيارة فاخرة مريحة",       cat:"sedan", tag:"سيدان",       img:"assets/lexus-ls.jpg"},
+  {name:"Toyota Hiace 2026",          ar:"تويوتا هايس",    desc:"فان للعائلات والمجموعات", cat:"van",   tag:"فان",         img:"assets/hiace.jpg"},
+  {name:"GMC Yukon 2026",             ar:"جي إم سي يوكن",  desc:"سيارة عائلية فاخرة",      cat:"suv",   tag:"عائلية",      img:"assets/gmc-yukon.jpg"},
+  {name:"Hyundai Staria 2026",        ar:"هيونداي ستاريا", desc:"مساحة واسعة وراحة",       cat:"van",   tag:"فان",         img:"assets/hyundai-staria.jpg"},
+  {name:"Ford Taurus 2026",           ar:"فورد توروس",     desc:"سيارة أنيقة ومريحة",      cat:"sedan", tag:"سيدان",       img:"assets/ford-taurus.jpg"},
+  {name:"Lexus LX 570 2026",          ar:"لكزس LX 570",    desc:"قمة الفخامة والراحة",     cat:"suv",   tag:"دفع رباعي",   img:"assets/lexus-lx-570.jpg"},
+  {name:"Mercedes-Benz V-Class 2026", ar:"مرسيدس V-Class", desc:"فان فاخر للإيجار",        cat:"van",   tag:"فان فاخر",    img:"assets/mercedes-v-class.jpg"},
+  {name:"Toyota Crown 2026",          ar:"تويوتا كراون",   desc:"أناقة يابانية",           cat:"sedan", tag:"سيدان",       img:"assets/toyota-crown.jpg"}
 ];
 
 /* ── 3) عرض المحتوى ── */
@@ -56,19 +63,20 @@ if (document.getElementById("routesGrid")) document.getElementById("routesGrid")
   var ic = (i === ROUTES.length - 1) ? ICONS.pin : (r.indexOf("مطار") > -1 ? ICONS.plane : ICONS.swap);
   return '<article class="card route">' +
     '<div class="r-top"><span class="icon-box">' + ic + '</span><h3>' + r + '</h3></div>' +
-    '<p>سيارة VIP حديثة 2025 مع سائق محترف — السعر متفق عليه مسبقًا.</p>' +
+    '<p>سيارة VIP حديثة 2026 مع سائق محترف — السعر متفق عليه مسبقًا.</p>' +
     '<div class="r-actions">' +
-      '<a class="r-book" href="booking.html?route=' + encodeURIComponent(r) + '">احجز الآن</a>' +
+      '<a class="r-book" href="/booking.html?route=' + encodeURIComponent(r) + '">احجز الآن</a>' +
+    (ROUTE_PAGES[r] ? '<a class="r-book" href="' + ROUTE_PAGES[r] + '">تفاصيل المسار</a>' : '') +
       '<a class="r-wa" target="_blank" rel="noopener" href="' + waLink("مرحبًا، أرغب بحجز رحلة: " + r) + '">واتساب</a>' +
     '</div></article>';
 }).join("");
 
 if (document.getElementById("fleetGrid")) document.getElementById("fleetGrid").innerHTML = FLEET.map(function(c){
   return '<article class="card car" data-cat="' + c.cat + '">' +
-    '<div class="photo"><img src="' + c.img + '" alt="' + c.ar + ' 2025 — ' + c.desc + '" loading="lazy" /></div>' +
+    '<div class="photo"><img src="' + c.img + '" alt="' + c.ar + ' 2026 — ' + c.desc + '" loading="lazy" /></div>' +
     '<div class="c-body"><span class="c-tag">' + c.tag + '</span>' +
     '<h3>' + c.name + '</h3><p>' + c.desc + ' · مع سائق محترف</p>' +
-    '<a class="book-link" href="booking.html?car=' + encodeURIComponent(c.name) + '">احجز هذه السيارة ←</a>' +
+    '<a class="book-link" href="/booking.html?car=' + encodeURIComponent(c.name) + '">احجز هذه السيارة ←</a>' +
     '</div></article>';
 }).join("");
 
@@ -76,8 +84,8 @@ if (document.getElementById("fleetGrid")) document.getElementById("fleetGrid").i
    الحجز صفحة مستقلة حقيقية منفصلة (booking.html) تُفتح برابط مباشر من كل أزرار الحجز،
    ورابط الفنادق #/hotels محفوظ لصفحتها المنفصلة القادمة */
 var PAGES = {
-  home:   {el:"page-home",   title:"دربك للسفر الفاخر بين جدة ومكة والمدينة بسيارات VIP مع سائق",
-           desc:"دربك للنقل — خدمة نقل فاخر وآمن بين جدة ومكة والمدينة والطائف والمطارات بسيارات VIP حديثة موديل 2025 وسائقين محترفين. حجز فوري عبر واتساب، خدمة 24/7."},
+  home:   {el:"page-home",   title:"دربك للنقل VIP 2026 | سفر فاخر بين جدة ومكة والمدينة مع سائق خاص",
+           desc:"دربك للنقل — نقل VIP وسائق خاص 2026 بين جدة ومكة والمدينة والطائف والمطارات، توصيل مطار جدة، سيارات فاخرة حديثة، حجز فوري عبر واتساب، خدمة 24/7."},
 };
 var pendingScroll = "";   /* قسم في الرئيسية مطلوب التمرير إليه بعد فتحها */
 var firstRender   = true; /* أول عرض عند فتح الموقع: بدون نقل التركيز */
@@ -88,6 +96,7 @@ function currentPage(){
 }
 
 function renderPage(){
+  if (!document.getElementById("page-home")) return;
   var name = currentPage();
   Object.keys(PAGES).forEach(function(k){
     var el = document.getElementById(PAGES[k].el);
@@ -127,7 +136,7 @@ document.querySelectorAll("[data-scroll]").forEach(function(a){
     var id = a.getAttribute("data-scroll");
     var target = document.getElementById(id);
     if (target) { target.scrollIntoView({behavior:"smooth"}); return; }
-    location.href = "darbak.site.html#" + id;
+    location.href = "/#" + id;
   });
 });
 
@@ -227,7 +236,7 @@ renderPage();
   if (!document.getElementById("bookForm")) return;
 /* ── 9) صفحة الحجز: قائمة السيارات · تعبئة الاختيار القادم من الرئيسية (route/car) · إرسال الحجز عبر واتساب ── */
 
-var CARS = ["Toyota Camry 2025","Land Cruiser 2025","Mercedes S-Class 2025","Lexus LS 2025","Toyota Hiace 2025","GMC Yukon 2025","Hyundai Staria 2025","Ford Taurus 2025","Lexus LX 570 2025","Mercedes-Benz V-Class 2025","Toyota Crown 2025"];
+var CARS = ["Toyota Camry 2026","Land Cruiser 2026","Mercedes S-Class 2026","Lexus LS 2026","Toyota Hiace 2026","GMC Yukon 2026","Hyundai Staria 2026","Ford Taurus 2026","Lexus LX 570 2026","Mercedes-Benz V-Class 2026","Toyota Crown 2026"];
 var carSel = document.getElementById("fCar");
 carSel.innerHTML = '<option value="">اختر السيارة</option>' + CARS.map(function(c){ return '<option>' + c + '</option>'; }).join("");
 
@@ -256,7 +265,7 @@ function updateBookPhoto(){
   if (!bookImg) return;
   var v = carSel.value;
   bookImg.src = carImgFor(v);
-  bookImg.alt = (v || "مرسيدس S-Class 2025") + " — سيارة فاخرة للحجز مع دربك";
+  bookImg.alt = (v || "مرسيدس S-Class 2026") + " — سيارة فاخرة للحجز مع دربك";
 }
 var sumIds = {sumFrom:"fFrom", sumTo:"fTo", sumDate:"fDate", sumTime:"fTime", sumCar:"fCar", sumPax:"fPax"};
 function updateSummary(){
