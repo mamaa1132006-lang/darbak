@@ -57,13 +57,10 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .tb-ic svg.fill{fill:currentColor;stroke:none}
 .tb-sep{width:1px;height:20px;background:rgba(184,155,127,.45);margin:0 3px;flex:none}
 .tb-end{display:flex;align-items:center;gap:10px;flex:none}
-.topbar .stars{color:var(--gold);font-weight:800;white-space:nowrap}
-.topbar .stars small{color:#c3ccd4;font-weight:400}
 .lang-btn{display:inline-flex;align-items:center;gap:6px;min-height:32px;border:1px solid rgba(184,155,127,.55);background:rgba(255,255,255,.09);color:#fff;font-family:inherit;font-weight:800;font-size:.82rem;border-radius:999px;padding:4px 12px;cursor:pointer;transition:background .2s}
 .lang-btn:hover{background:var(--gold)}
 .lang-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:560px){.topbar .stars small{display:none}.tb-ic{width:32px;height:32px;padding:8px}.tb-group{gap:5px}}
-@media(max-width:380px){.topbar .stars{display:none}}
+@media(max-width:560px){.tb-ic{width:32px;height:32px;padding:8px}.tb-group{gap:5px}}
 header.site{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
@@ -306,7 +303,7 @@ footer.site .bottom{border-top:1px solid rgba(184,155,127,.3);padding:16px 0 84p
    (نفس ألوان الموقع الأصلي دون تغيير)
    ══════════════════════════════════════════════════════════ */
 /* شريط الثقة في التذييل */
-.trustbar{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:30px 0 6px;border-bottom:1px solid rgba(184,155,127,.25)}
+.trustbar{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:30px 0 6px;border-bottom:1px solid rgba(184,155,127,.25)}
 .trust-item{display:flex;align-items:center;gap:12px}
 .trust-ic{width:46px;height:46px;flex:none;border-radius:50%;background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.45);color:var(--gold);display:grid;place-items:center;font-size:1.25rem;font-weight:800}
 .trust-item b{display:block;color:#fff;font-size:.98rem}
