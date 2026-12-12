@@ -58,6 +58,14 @@ var FLEET = [
   {name:"Toyota Crown 2026",          ar:"تويوتا كراون",   desc:"أناقة يابانية",           cat:"sedan", tag:"سيدان",       img:"assets/toyota-crown.jpg"}
 ];
 
+
+/* صور ويب متجاوبة لصور الأسطول (نفس الصور، أحجام أصغر للجوال) */
+function carSrcset(img){
+  var stem = img.replace(/^.*\//, "").replace(/\.jpg$/, "");
+  var top = (stem === "hiace") ? "1080" : "1280";
+  return "/assets/" + stem + "-640.webp 640w, /assets/" + stem + "-960.webp 960w, /assets/" + stem + "-" + top + ".webp " + top + "w";
+}
+
 /* ── 3) عرض المحتوى ── */
 if (document.getElementById("routesGrid")) document.getElementById("routesGrid").innerHTML = ROUTES.map(function(r, i){
   var ic = (i === ROUTES.length - 1) ? ICONS.pin : (r.indexOf("مطار") > -1 ? ICONS.plane : ICONS.swap);
@@ -73,7 +81,7 @@ if (document.getElementById("routesGrid")) document.getElementById("routesGrid")
 
 if (document.getElementById("fleetGrid")) document.getElementById("fleetGrid").innerHTML = FLEET.map(function(c){
   return '<article class="card car" data-cat="' + c.cat + '">' +
-    '<div class="photo"><img src="' + c.img + '" alt="' + c.ar + ' 2026 — ' + c.desc + '" loading="lazy" /></div>' +
+    '<div class="photo"><img src="' + c.img + '" srcset="' + carSrcset(c.img) + '" sizes="(max-width: 640px) calc(50vw - 23px), (max-width: 1180px) 33vw, 360px" width="1600" height="1142" alt="' + c.ar + ' 2026 — ' + c.desc + '" loading="lazy" decoding="async" /></div>' +
     '<div class="c-body"><span class="c-tag">' + c.tag + '</span>' +
     '<h3>' + c.name + '</h3><p>' + c.desc + ' · مع سائق محترف</p>' +
     '<a class="book-link" href="/booking.html?car=' + encodeURIComponent(c.name) + '">احجز هذه السيارة ←</a>' +
@@ -246,17 +254,18 @@ var overlay   = document.getElementById("drawerOverlay");
 var menuBtn   = document.getElementById("menuBtn");
 var drawerBtn = document.getElementById("drawerClose");
 function setDrawer(open){
+  if (!open && drawer.contains(document.activeElement)) menuBtn.focus();
   drawer.classList.toggle("open", open);
   overlay.classList.toggle("show", open);
-  drawer.setAttribute("aria-hidden", open ? "false" : "true");
+  drawer.inert = !open;
   menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
   document.body.style.overflow = open ? "hidden" : "";
-  if (open) drawerBtn.focus(); else menuBtn.focus();
+  if (open) drawerBtn.focus();
 }
 if (menuBtn) menuBtn.addEventListener("click", function(){ setDrawer(true); });
 drawerBtn.addEventListener("click", function(){ setDrawer(false); });
 overlay.addEventListener("click", function(){ setDrawer(false); });
-document.addEventListener("keydown", function(e){ if (e.key === "Escape") setDrawer(false); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && drawer.classList.contains("open")) setDrawer(false); });
 drawer.querySelectorAll("a").forEach(function(a){
   a.addEventListener("click", function(){ setDrawer(false); });
 });
@@ -285,7 +294,7 @@ function applyLang(lang){
   document.documentElement.dir  = (lang === "en") ? "ltr" : "rtl";
   document.getElementById("langLabel").textContent = (lang === "en") ? "عربي" : "EN";
   document.getElementById("langToggle").setAttribute("aria-label",
-    (lang === "en") ? "التبديل إلى العربية" : "Switch language to English");
+    (lang === "en") ? "عربي — التبديل إلى العربية" : "EN — Switch language to English");
   var fNameEl = document.getElementById("fName");
   if (fNameEl) fNameEl.setAttribute("placeholder",
     (lang === "en") ? "e.g. Mohammed Abdullah" : "مثال: محمد عبدالله");
@@ -342,6 +351,8 @@ function updateBookPhoto(){
   if (!bookImg) return;
   var v = carSel.value;
   bookImg.src = carImgFor(v);
+  bookImg.srcset = carSrcset(carImgFor(v));
+  bookImg.sizes = "(max-width: 896px) calc(100vw - 36px), 804px";
   bookImg.alt = (v || "مرسيدس S-Class 2026") + " — سيارة فاخرة للحجز مع دربك";
 }
 var sumIds = {sumFrom:"fFrom", sumTo:"fTo", sumDate:"fDate", sumTime:"fTime", sumCar:"fCar", sumPax:"fPax"};

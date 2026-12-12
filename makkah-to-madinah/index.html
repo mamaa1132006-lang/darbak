@@ -149,10 +149,10 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=21" />
+<link rel="preload" href="/assets/fonts/almarai-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/almarai-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/land-cruiser-1280.webp" imagesrcset="/assets/land-cruiser-640.webp 640w, /assets/land-cruiser-960.webp 960w, /assets/land-cruiser-1280.webp 1280w" imagesizes="(max-width: 1180px) calc(100vw - 36px), 1144px" fetchpriority="high">
+<link rel="stylesheet" href="/css/style.css?v=22" />
 </head>
 <body>
 <div class="topbar">
@@ -176,7 +176,7 @@
       </a>
     </div>
     <div class="tb-end">
-      <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language to English" title="Switch language">
+      <button type="button" class="lang-btn" id="langToggle" aria-label="EN — Switch language to English" title="Switch language">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
         <span id="langLabel">EN</span>
       </button>
@@ -190,7 +190,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
     </button>
     <a class="logo" href="/" aria-label="دربك للنقل — الرئيسية">
-      <img class="logo-img" src="/assets/logo-darbak.png" alt="شعار دربك — للنقل الموثوق، وجهتك بثقة" width="512" height="512" />
+      <img class="logo-img" src="/assets/logo-darbak.png" alt="شعار دربك — للنقل الموثوق، وجهتك بثقة" width="160" height="160" srcset="/assets/logo-darbak-160.webp 160w, /assets/logo-darbak-320.webp 320w" sizes="64px" decoding="async" />
       <span><b>دربك للنقل</b><small>رحلتك معنا.. أمان وفخامة</small></span>
     </a>
     <nav class="main" aria-label="التنقل الرئيسي">
@@ -201,9 +201,9 @@
 </header>
 
 <div class="drawer-overlay" id="drawerOverlay"></div>
-<aside class="drawer" id="sideDrawer" aria-label="القائمة الجانبية" aria-hidden="true">
+<aside class="drawer" id="sideDrawer" aria-label="القائمة الجانبية" inert>
   <div class="drawer-head">
-    <img src="/assets/logo-darbak.png" alt="شعار دربك" width="512" height="512" />
+    <img src="/assets/logo-darbak.png" alt="شعار دربك" width="160" height="160" srcset="/assets/logo-darbak-160.webp 160w, /assets/logo-darbak-320.webp 320w" sizes="64px" decoding="async" />
     <span><b>دربك للنقل</b><small>اختر وجهتك من القائمة</small></span>
     <button type="button" class="drawer-close" id="drawerClose" aria-label="إغلاق القائمة">✕</button>
   </div>
@@ -230,7 +230,7 @@
   </section>
   <section class="sec">
     <div class="wrap">
-      <div class="photo"><img src="/assets/land-cruiser.jpg" alt="نقل VIP من مكة إلى المدينة المنورة بسيارة لاند كروزر 2026 مع سائق خاص بين الحرمين الشريفين" loading="lazy" /></div>
+      <div class="photo"><img src="/assets/land-cruiser.jpg" alt="نقل VIP من مكة إلى المدينة المنورة بسيارة لاند كروزر 2026 مع سائق خاص بين الحرمين الشريفين" srcset="/assets/land-cruiser-640.webp 640w, /assets/land-cruiser-960.webp 960w, /assets/land-cruiser-1280.webp 1280w" sizes="(max-width: 1180px) calc(100vw - 36px), 1144px" width="1600" height="1142" decoding="async" loading="eager" fetchpriority="high" /></div>
     </div>
   </section>
 <section class="sec">
@@ -256,19 +256,19 @@
       <div class="sec-head" style="margin-top:40px"><h2>سيارات مناسبة لهذا المسار</h2><div class="line"></div></div>
       <div class="grid-fleet">
         <article class="card car" data-cat="suv">
-    <div class="photo"><img src="/assets/land-cruiser.jpg" alt="لاند كروزر 2026 — سيارة دفع رباعي فاخرة مع سائق خاص لنقل VIP بين جدة ومكة والمدينة" loading="lazy" /></div>
+    <div class="photo"><img src="/assets/land-cruiser.jpg" alt="لاند كروزر 2026 — سيارة دفع رباعي فاخرة مع سائق خاص لنقل VIP بين جدة ومكة والمدينة" loading="lazy" srcset="/assets/land-cruiser-640.webp 640w, /assets/land-cruiser-960.webp 960w, /assets/land-cruiser-1280.webp 1280w" sizes="(max-width: 640px) calc(50vw - 23px), (max-width: 1180px) 33vw, 360px" width="1600" height="1142" decoding="async" /></div>
     <div class="c-body"><span class="c-tag">دفع رباعي</span>
     <h3>Land Cruiser 2026</h3><p>سيارة دفع رباعي فاخرة · مع سائق محترف</p>
     <a class="book-link" href="/booking.html?car=Land%20Cruiser%202026">احجز هذه السيارة ←</a>
     </div></article>
         <article class="card car" data-cat="sedan">
-    <div class="photo"><img src="/assets/lexus-ls.jpg" alt="لكزس LS 2026 — سيارة سيدان فاخرة مع سائق خاص لنقل VIP بين جدة ومكة والمدينة" loading="lazy" /></div>
+    <div class="photo"><img src="/assets/lexus-ls.jpg" alt="لكزس LS 2026 — سيارة سيدان فاخرة مع سائق خاص لنقل VIP بين جدة ومكة والمدينة" loading="lazy" srcset="/assets/lexus-ls-640.webp 640w, /assets/lexus-ls-960.webp 960w, /assets/lexus-ls-1280.webp 1280w" sizes="(max-width: 640px) calc(50vw - 23px), (max-width: 1180px) 33vw, 360px" width="1600" height="1142" decoding="async" /></div>
     <div class="c-body"><span class="c-tag">سيدان</span>
     <h3>Lexus LS 2026</h3><p>سيارة فاخرة مريحة · مع سائق محترف</p>
     <a class="book-link" href="/booking.html?car=Lexus%20LS%202026">احجز هذه السيارة ←</a>
     </div></article>
         <article class="card car" data-cat="van">
-    <div class="photo"><img src="/assets/hiace.jpg" alt="تويوتا هايس 2026 — فان فاخر للعائلات والمجموعات مع سائق خاص لنقل VIP بين جدة ومكة والمدينة" loading="lazy" /></div>
+    <div class="photo"><img src="/assets/hiace.jpg" alt="تويوتا هايس 2026 — فان فاخر للعائلات والمجموعات مع سائق خاص لنقل VIP بين جدة ومكة والمدينة" loading="lazy" srcset="/assets/hiace-640.webp 640w, /assets/hiace-960.webp 960w, /assets/hiace-1080.webp 1080w" sizes="(max-width: 640px) calc(50vw - 23px), (max-width: 1180px) 33vw, 360px" width="1080" height="771" decoding="async" /></div>
     <div class="c-body"><span class="c-tag">فان</span>
     <h3>Toyota Hiace 2026</h3><p>فان للعائلات والمجموعات · مع سائق محترف</p>
     <a class="book-link" href="/booking.html?car=Toyota%20Hiace%202026">احجز هذه السيارة ←</a>
@@ -383,6 +383,6 @@
 </nav>
 
 <script src="/js/i18n.js?v=7"></script>
-<script src="/js/main.js?v=7"></script>
+<script src="/js/main.js?v=8"></script>
 </body>
 </html>

@@ -22,10 +22,10 @@
 <meta name="twitter:title" content="حجز فنادق مكة والمدينة 2026 مع توصيل VIP | دربك للنقل" />
 <meta name="twitter:description" content="فنادق دربك: احجز إقامتك في أفضل فنادق مكة المكرمة والمدينة المنورة القريبة من الحرم لعام 2026 مع خدمة الاستقبال والتوصيل بسيارات VIP خاصة من دربك." />
 <meta name="twitter:image" content="https://darbak.site/assets/hero.jpg" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=21" />
+<link rel="preload" href="/assets/fonts/almarai-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/almarai-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/hotels/hotel-01.webp" imagesrcset="/assets/hotels/hotel-01-480.webp 480w, /assets/hotels/hotel-01.webp 720w" imagesizes="(max-width: 640px) calc(50vw - 23px), 360px" fetchpriority="high">
+<link rel="stylesheet" href="/css/style.css?v=22" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -154,7 +154,7 @@
       </a>
     </div>
     <div class="tb-end">
-      <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language to English" title="Switch language">
+      <button type="button" class="lang-btn" id="langToggle" aria-label="EN — Switch language to English" title="Switch language">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
         <span id="langLabel">EN</span>
       </button>
@@ -168,7 +168,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
     </button>
     <a class="logo" href="/" aria-label="دربك للنقل — الرئيسية">
-      <img class="logo-img" src="/assets/logo-darbak.png" alt="شعار دربك — للنقل الموثوق، وجهتك بثقة" width="512" height="512" />
+      <img class="logo-img" src="/assets/logo-darbak.png" alt="شعار دربك — للنقل الموثوق، وجهتك بثقة" width="160" height="160" srcset="/assets/logo-darbak-160.webp 160w, /assets/logo-darbak-320.webp 320w" sizes="64px" decoding="async" />
       <span><b>دربك للنقل</b><small>رحلتك معنا.. أمان وفخامة</small></span>
     </a>
     <nav class="main" aria-label="التنقل الرئيسي">
@@ -181,9 +181,9 @@
 
 <!-- القائمة الجانبية: تنقّل سريع بين أقسام الصفحة الرئيسية -->
 <div class="drawer-overlay" id="drawerOverlay"></div>
-<aside class="drawer" id="sideDrawer" aria-label="القائمة الجانبية" aria-hidden="true">
+<aside class="drawer" id="sideDrawer" aria-label="القائمة الجانبية" inert>
   <div class="drawer-head">
-    <img src="/assets/logo-darbak.png" alt="شعار دربك" width="512" height="512" />
+    <img src="/assets/logo-darbak.png" alt="شعار دربك" width="160" height="160" srcset="/assets/logo-darbak-160.webp 160w, /assets/logo-darbak-320.webp 320w" sizes="64px" decoding="async" />
     <span><b>دربك للنقل</b><small>اختر وجهتك من القائمة</small></span>
     <button type="button" class="drawer-close" id="drawerClose" aria-label="إغلاق القائمة">✕</button>
   </div>
@@ -212,7 +212,7 @@
       <h2>فنادق مكة المكرمة</h2>
       <div class="hotels-grid">
       <article class="card hotel-card">
-        <div class="hotel-photo"><img src="https://ik.imgkit.net/3vlqs5axxjf/external/https://www.cfmedia.vfmleonardo.com/imageRepo/0/0/199/573/500/gflAJi4YG022jaYV6pE8nw_a5f2_ho_00_p_3000x2250_O.jpg" alt="فندق فيرمونت برج الساعة" loading="lazy" /></div>
+        <div class="hotel-photo"><img src="/assets/hotels/hotel-01.webp" alt="فندق فيرمونت برج الساعة" srcset="/assets/hotels/hotel-01-480.webp 480w, /assets/hotels/hotel-01.webp 720w" sizes="(max-width: 640px) calc(50vw - 23px), 360px" width="720" height="540" decoding="async" loading="eager" fetchpriority="high" /></div>
         <div class="hotel-body">
           <span class="city-tag">Fairmont Makkah Clock Royal Tower</span>
           <h3>فندق فيرمونت برج الساعة</h3>
@@ -225,7 +225,7 @@
         </div>
       </article>
       <article class="card hotel-card">
-        <div class="hotel-photo"><img src="https://umrahinsights.co.uk/storage/media/300/01M6F4S2GTFBCFA26889K7BDVT.jpg" alt="فندق بولمان زمزم مكة" loading="lazy" /></div>
+        <div class="hotel-photo"><img src="/assets/hotels/hotel-02.webp" alt="فندق بولمان زمزم مكة" loading="eager" srcset="/assets/hotels/hotel-02-480.webp 480w, /assets/hotels/hotel-02.webp 720w" sizes="(max-width: 640px) calc(50vw - 23px), 360px" width="720" height="480" decoding="async" /></div>
         <div class="hotel-body">
           <span class="city-tag">Pullman ZamZam Makkah</span>
           <h3>فندق بولمان زمزم مكة</h3>
@@ -238,7 +238,7 @@
         </div>
       </article>
       <article class="card hotel-card">
-        <div class="hotel-photo"><img src="https://makkah-madinah.accor.com/wp-content/uploads/2024/08/Fairmont-Makkah-Hotel-Clock-Royal-Tower-Fairmont-City-View-room.jpg" alt="غرفة إطلالة على الكعبة" loading="lazy" /></div>
+        <div class="hotel-photo"><img src="/assets/hotels/hotel-03.webp" alt="غرفة إطلالة على الكعبة" loading="lazy" srcset="/assets/hotels/hotel-03-480.webp 480w, /assets/hotels/hotel-03.webp 720w" sizes="(max-width: 640px) calc(50vw - 23px), 360px" width="720" height="423" decoding="async" /></div>
         <div class="hotel-body">
           <span class="city-tag">Kaaba-View Room</span>
           <h3>غرفة إطلالة على الكعبة</h3>
@@ -251,7 +251,7 @@
         </div>
       </article>
       <article class="card hotel-card">
-        <div class="hotel-photo"><img src="https://swissotel-al-maqam-makkah.hotels-saudi-arabia.com/data/Photos/OriginalPhoto/16463/1646368/1646368946/photo-swissotel-al-maqam-makkah-mecca-23.JPEG" alt="فندق سويس أوتيل مكة" loading="lazy" /></div>
+        <div class="hotel-photo"><img src="/assets/hotels/hotel-04.webp" alt="فندق سويس أوتيل مكة" loading="lazy" srcset="/assets/hotels/hotel-04-480.webp 480w, /assets/hotels/hotel-04.webp 720w" sizes="(max-width: 640px) calc(50vw - 23px), 360px" width="720" height="480" decoding="async" /></div>
         <div class="hotel-body">
           <span class="city-tag">Swissôtel Makkah</span>
           <h3>فندق سويس أوتيل مكة</h3>
@@ -264,7 +264,7 @@
         </div>
       </article>
       <article class="card hotel-card">
-        <div class="hotel-photo"><img src="https://makkah-madinah.accor.com/wp-content/uploads/2024/05/accor-Raffles-Makkah-Palace-1-2200x1200.jpg" alt="فندق رافلز مكة بالاس" loading="lazy" /></div>
+        <div class="hotel-photo"><img src="/assets/hotels/hotel-05.webp" alt="فندق رافلز مكة بالاس" loading="lazy" srcset="/assets/hotels/hotel-05-480.webp 480w, /assets/hotels/hotel-05.webp 720w" sizes="(max-width: 640px) calc(50vw - 23px), 360px" width="720" height="393" decoding="async" /></div>
         <div class="hotel-body">
           <span class="city-tag">Raffles Makkah Palace</span>
           <h3>فندق رافلز مكة بالاس</h3>
@@ -277,7 +277,7 @@
         </div>
       </article>
       <article class="card hotel-card">
-        <div class="hotel-photo"><img src="https://hyatt-regency-makkah.hotels-mecca.com/data/Photos/OriginalPhoto/18066/1806668/1806668861/mecca-jabal-omar-hyatt-regency-makkah-photo-93.JPEG" alt="فندق حياة ريجنسي مكة جبل عمر" loading="lazy" /></div>
+        <div class="hotel-photo"><img src="/assets/hotels/hotel-06.webp" alt="فندق حياة ريجنسي مكة جبل عمر" loading="lazy" srcset="/assets/hotels/hotel-06-480.webp 480w, /assets/hotels/hotel-06.webp 540w" sizes="(max-width: 640px) calc(50vw - 23px), 360px" width="540" height="720" decoding="async" /></div>
         <div class="hotel-body">
           <span class="city-tag">Jabal Omar Hyatt Regency Makkah</span>
           <h3>فندق حياة ريجنسي مكة جبل عمر</h3>
@@ -295,7 +295,7 @@
       <h2>فنادق المدينة المنورة</h2>
       <div class="hotels-grid">
       <article class="card hotel-card">
-        <div class="hotel-photo"><img src="https://media.iceportal.com/60037/photos/85990475_XL.jpg" alt="فندق هيلتون المدينة" loading="lazy" /></div>
+        <div class="hotel-photo"><img src="/assets/hotels/hotel-07.webp" alt="فندق هيلتون المدينة" loading="lazy" srcset="/assets/hotels/hotel-07-480.webp 480w, /assets/hotels/hotel-07.webp 720w" sizes="(max-width: 640px) calc(50vw - 23px), 360px" width="720" height="523" decoding="async" /></div>
         <div class="hotel-body">
           <span class="city-tag">Hilton Madinah</span>
           <h3>فندق هيلتون المدينة</h3>
@@ -308,7 +308,7 @@
         </div>
       </article>
       <article class="card hotel-card">
-        <div class="hotel-photo"><img src="https://www.ahstatic.com/photos/b9x5_ho_00_p_1024x768.jpg" alt="سوفيتيل شهد المدينة" loading="lazy" /></div>
+        <div class="hotel-photo"><img src="/assets/hotels/hotel-08.webp" alt="سوفيتيل شهد المدينة" loading="lazy" srcset="/assets/hotels/hotel-08-480.webp 480w, /assets/hotels/hotel-08.webp 720w" sizes="(max-width: 640px) calc(50vw - 23px), 360px" width="720" height="540" decoding="async" /></div>
         <div class="hotel-body">
           <span class="city-tag">Sofitel Shahd Al Madinah</span>
           <h3>سوفيتيل شهد المدينة</h3>
@@ -321,7 +321,7 @@
         </div>
       </article>
       <article class="card hotel-card">
-        <div class="hotel-photo"><img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/22/07/30/31/dar-al-taqwa-hotel.jpg" alt="دار التقوى" loading="lazy" /></div>
+        <div class="hotel-photo"><img src="/assets/hotels/hotel-09.webp" alt="دار التقوى" loading="lazy" srcset="/assets/hotels/hotel-09-480.webp 480w, /assets/hotels/hotel-09.webp 720w" sizes="(max-width: 640px) calc(50vw - 23px), 360px" width="720" height="479" decoding="async" /></div>
         <div class="hotel-body">
           <span class="city-tag">Dar Al Taqwa</span>
           <h3>دار التقوى</h3>
@@ -334,7 +334,7 @@
         </div>
       </article>
       <article class="card hotel-card">
-        <div class="hotel-photo"><img src="https://www.hotelsinmakkah.com/images/hotels/distance-from-pullman-zamzam-madina-travel-guide-umrah-destination.jpg" alt="فندق بولمان زمزم المدينة" loading="lazy" /></div>
+        <div class="hotel-photo"><img src="/assets/hotels/hotel-10.webp" alt="فندق بولمان زمزم المدينة" loading="lazy" srcset="/assets/hotels/hotel-10-480.webp 480w, /assets/hotels/hotel-10.webp 720w" sizes="(max-width: 640px) calc(50vw - 23px), 360px" width="720" height="397" decoding="async" /></div>
         <div class="hotel-body">
           <span class="city-tag">Pullman ZamZam Madinah</span>
           <h3>فندق بولمان زمزم المدينة</h3>
@@ -347,7 +347,7 @@
         </div>
       </article>
       <article class="card hotel-card">
-        <div class="hotel-photo"><img src="https://www.luxurious-studio.com/wp-content/uploads/2023/12/intercontinental-madinah-9047763518-2x1-1.jpg" alt="فندق دار الإيمان إنتركونتيننتال" loading="lazy" /></div>
+        <div class="hotel-photo"><img src="/assets/hotels/hotel-11.webp" alt="فندق دار الإيمان إنتركونتيننتال" loading="lazy" srcset="/assets/hotels/hotel-11-480.webp 480w, /assets/hotels/hotel-11.webp 720w" sizes="(max-width: 640px) calc(50vw - 23px), 360px" width="720" height="361" decoding="async" /></div>
         <div class="hotel-body">
           <span class="city-tag">InterContinental Dar Al Iman Madinah</span>
           <h3>فندق دار الإيمان إنتركونتيننتال</h3>
@@ -360,7 +360,7 @@
         </div>
       </article>
       <article class="card hotel-card">
-        <div class="hotel-photo"><img src="https://i.travelapi.com/lodging/3000000/2780000/2770400/2770302/00528f14_z.jpg" alt="فندق أنوار المدينة موفنبيك" loading="lazy" /></div>
+        <div class="hotel-photo"><img src="/assets/hotels/hotel-12.webp" alt="فندق أنوار المدينة موفنبيك" loading="lazy" srcset="/assets/hotels/hotel-12-480.webp 480w, /assets/hotels/hotel-12.webp 720w" sizes="(max-width: 640px) calc(50vw - 23px), 360px" width="720" height="540" decoding="async" /></div>
         <div class="hotel-body">
           <span class="city-tag">Anwar Al Madinah Mövenpick</span>
           <h3>فندق أنوار المدينة موفنبيك</h3>
@@ -472,6 +472,6 @@
 </nav>
 
 <script src="/js/i18n.js?v=7"></script>
-  <script src="/js/main.js?v=7"></script>
+  <script src="/js/main.js?v=8"></script>
 </body>
 </html>

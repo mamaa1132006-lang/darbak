@@ -122,10 +122,9 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=21" />
+<link rel="preload" href="/assets/fonts/almarai-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/almarai-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=22" />
 </head>
 <body>
 <div class="topbar">
@@ -149,7 +148,7 @@
       </a>
     </div>
     <div class="tb-end">
-      <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language to English" title="Switch language">
+      <button type="button" class="lang-btn" id="langToggle" aria-label="EN — Switch language to English" title="Switch language">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
         <span id="langLabel">EN</span>
       </button>
@@ -163,7 +162,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
     </button>
     <a class="logo" href="/" aria-label="دربك للنقل — الرئيسية">
-      <img class="logo-img" src="/assets/logo-darbak.png" alt="شعار دربك — للنقل الموثوق، وجهتك بثقة" width="512" height="512" />
+      <img class="logo-img" src="/assets/logo-darbak.png" alt="شعار دربك — للنقل الموثوق، وجهتك بثقة" width="160" height="160" srcset="/assets/logo-darbak-160.webp 160w, /assets/logo-darbak-320.webp 320w" sizes="64px" decoding="async" />
       <span><b>دربك للنقل</b><small>رحلتك معنا.. أمان وفخامة</small></span>
     </a>
     <nav class="main" aria-label="التنقل الرئيسي">
@@ -174,9 +173,9 @@
 </header>
 
 <div class="drawer-overlay" id="drawerOverlay"></div>
-<aside class="drawer" id="sideDrawer" aria-label="القائمة الجانبية" aria-hidden="true">
+<aside class="drawer" id="sideDrawer" aria-label="القائمة الجانبية" inert>
   <div class="drawer-head">
-    <img src="/assets/logo-darbak.png" alt="شعار دربك" width="512" height="512" />
+    <img src="/assets/logo-darbak.png" alt="شعار دربك" width="160" height="160" srcset="/assets/logo-darbak-160.webp 160w, /assets/logo-darbak-320.webp 320w" sizes="64px" decoding="async" />
     <span><b>دربك للنقل</b><small>اختر وجهتك من القائمة</small></span>
     <button type="button" class="drawer-close" id="drawerClose" aria-label="إغلاق القائمة">✕</button>
   </div>
@@ -204,18 +203,18 @@
   <section class="sec">
     <div class="wrap">
       <div class="articles-grid">
-<article class="card article-card"><h3><a href="/articles/jeddah-airport-guide/">دليل النقل من مطار جدة إلى مكة 2026: الصالات والمسافة والوقت</a></h3><p>يبدأ معظم زوار مكة رحلتهم من مطار الملك عبدالعزيز الدولي في جدة، وأول سؤال يخطر في بال المسافر بعد الهبوط هو: كيف أصل إلى مكة بأسرع طريق وأكثره راحة؟ هذا الدليل يشرح كل ما تحتاج…</p><p class="article-meta">قراءة 4 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/jeddah-airport-guide/">اقرأ المقال</a></article>
-<article class="card article-card"><h3><a href="/articles/makkah-madinah-compare/">مكة إلى المدينة: قطار أم سيارة أم باص؟ مقارنة كاملة 2026</a></h3><p>بعد أداء العمرة في مكة، يتوجه كثير من الزوار إلى المدينة المنورة لزيارة المسجد النبوي. والسؤال الذي يتكرر دائماً: ما أفضل وسيلة للنقل بين مكة والمدينة — القطار أم السيارة الخاصة…</p><p class="article-meta">قراءة 4 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/makkah-madinah-compare/">اقرأ المقال</a></article>
-<article class="card article-card"><h3><a href="/articles/taif-roads/">أفضل طريق من الطائف إلى مكة: الهدا أم السيل؟</a></h3><p>من يسافر من الطائف إلى مكة يجد نفسه أمام سؤال شهير: أي طريق أسلك — طريق الهدا أم طريق السيل؟ الطريقان يصلان إلى مكة، لكنهما يختلفان في المسافة والطبيعة والمناسبة. وفي هذا المقال…</p><p class="article-meta">قراءة 4 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/taif-roads/">اقرأ المقال</a></article>
-<article class="card article-card"><h3><a href="/articles/makkah-hotels-guide/">دليل فنادق مكة القريبة من الحرم 2026</a></h3><p>اختيار الفندق في مكة هو أحد أهم قرارات رحلة العمرة، لأن موقع الفندق يحدد كم ستمشي كل يوم، وكم سترتاح بين الصلوات، وكم سيكون يومك مريحاً أو متعباً. والخبر الجيد أن مكة فيها خيارات…</p><p class="article-meta">قراءة 4 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/makkah-hotels-guide/">اقرأ المقال</a></article>
-<article class="card article-card"><h3><a href="/articles/madinah-hotels-guide/">دليل فنادق المدينة القريبة من المسجد النبوي 2026</a></h3><p>بعد أيام العمرة في مكة، يتوجه كثير من الزوار إلى المدينة المنورة، حيث المسجد النبوي والسكينة التي لا توصف. واختيار الفندق في المدينة لا يقل أهمية عن اختياره في مكة، لأن موقع…</p><p class="article-meta">قراءة 5 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/madinah-hotels-guide/">اقرأ المقال</a></article>
-<article class="card article-card"><h3><a href="/articles/book-umrah-transfer/">كيف تحجز نقل عمرة من المطار إلى الفندق؟ خطوة بخطوة</a></h3><p>وصلت إلى مطار جدة لأداء العمرة، وخرجت من الصالة، فوجدت أمامك عشرات الخيارات: سيارات أجرة، وباصات، وسيارات خاصة. كيف تحجز نقل عمرة من المطار إلى الفندق بطريقة منظمة ومريحة، من دون…</p><p class="article-meta">قراءة 5 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/book-umrah-transfer/">اقرأ المقال</a></article>
-<article class="card article-card"><h3><a href="/articles/jeddah-makkah-time/">كم تستغرق الرحلة من جدة إلى مكة؟ المسافة والوقت والطريق</a></h3><p>تبلغ المسافة بين مدينة جدة ومكة المكرمة نحو 90 إلى 100 كيلومتر، حسب نقطة الانطلاق داخل جدة والطريق الذي يسلكه السائق. فإذا انطلقت من مطار الملك عبدالعزيز الدولي في جدة، فأنت تبدأ…</p><p class="article-meta">قراءة 5 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/jeddah-makkah-time/">اقرأ المقال</a></article>
-<article class="card article-card"><h3><a href="/articles/hajj-transport/">النقل في موسم الحج: كيف تختار سيارتك وماذا تتوقع؟</a></h3><p>موسم الحج ليس كأي وقت آخر في مكة. في أيام معدودة يجتمع في المدينة ملايين الحجاج من كل أنحاء العالم، فتمتلئ الطرق والفنادق والمواصلات، وتتغير حركة السير بشكل كامل. لذلك فإن النقل…</p><p class="article-meta">قراءة 5 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/hajj-transport/">اقرأ المقال</a></article>
-<article class="card article-card"><h3><a href="/articles/vip-fleet-guide/">أسطول سيارات VIP: أي سيارة تناسب عائلتك؟</a></h3><p>عندما تحجز نقلاً خاصاً من مطار جدة إلى مكة، أو من مكة إلى المدينة، فإن أول سؤال يخطر ببالك هو: أي سيارة أختار؟ فالسيارة المناسبة لشخصين ليست هي المناسبة لعائلة من سبعة أشخاص،…</p><p class="article-meta">قراءة 6 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/vip-fleet-guide/">اقرأ المقال</a></article>
-<article class="card article-card"><h3><a href="/articles/jeddah-terminals/">دليل صالات مطار جدة: من أي صالة يخرج سائقك؟</a></h3><p>مطار الملك عبدالعزيز الدولي في جدة هو البوابة الجوية الأولى لزوار مكة المكرمة، لكن كثيراً من المسافرين يتفاجؤون عند الوصول: المطار ليس صالة واحدة، بل ثلاث صالات رئيسية، هي: الصالة…</p><p class="article-meta">قراءة 5 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/jeddah-terminals/">اقرأ المقال</a></article>
-<article class="card article-card"><h3><a href="/articles/miqat-taif/">ميقات الإحرام على طريق الطائف ومكة: وادي محرم وقرن المنازل</a></h3><p>الميقات هو المكان الذي حدده الشرع لمن أراد الحج أو العمرة ليحرم منه، فلا يجوز لمن يريد النسك أن يتجاوزه دون إحرام. والطائف لها خصوصية في هذا الباب: فهي مدينة تقع على طريق مكة،…</p><p class="article-meta">قراءة 5 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/miqat-taif/">اقرأ المقال</a></article>
-<article class="card article-card"><h3><a href="/articles/ziyarat-makkah-madinah/">زيارات مكة والمدينة: الأماكن التي تستحق التوقف في طريقك</a></h3><p>كثير من الزوار يرون الرحلة بين مكة والمدينة مجرد انتقال: سيارة تقلك من فندق إلى فندق. لكن الحقيقة أن الطريق بين المدينتين، والمدينتين نفسيهما، مليئة بالأماكن التي تستحق التوقف…</p><p class="article-meta">قراءة 5 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/ziyarat-makkah-madinah/">اقرأ المقال</a></article>
+<article class="card article-card"><h2><a href="/articles/jeddah-airport-guide/">دليل النقل من مطار جدة إلى مكة 2026: الصالات والمسافة والوقت</a></h2><p>يبدأ معظم زوار مكة رحلتهم من مطار الملك عبدالعزيز الدولي في جدة، وأول سؤال يخطر في بال المسافر بعد الهبوط هو: كيف أصل إلى مكة بأسرع طريق وأكثره راحة؟ هذا الدليل يشرح كل ما تحتاج…</p><p class="article-meta">قراءة 4 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/jeddah-airport-guide/">اقرأ المقال</a></article>
+<article class="card article-card"><h2><a href="/articles/makkah-madinah-compare/">مكة إلى المدينة: قطار أم سيارة أم باص؟ مقارنة كاملة 2026</a></h2><p>بعد أداء العمرة في مكة، يتوجه كثير من الزوار إلى المدينة المنورة لزيارة المسجد النبوي. والسؤال الذي يتكرر دائماً: ما أفضل وسيلة للنقل بين مكة والمدينة — القطار أم السيارة الخاصة…</p><p class="article-meta">قراءة 4 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/makkah-madinah-compare/">اقرأ المقال</a></article>
+<article class="card article-card"><h2><a href="/articles/taif-roads/">أفضل طريق من الطائف إلى مكة: الهدا أم السيل؟</a></h2><p>من يسافر من الطائف إلى مكة يجد نفسه أمام سؤال شهير: أي طريق أسلك — طريق الهدا أم طريق السيل؟ الطريقان يصلان إلى مكة، لكنهما يختلفان في المسافة والطبيعة والمناسبة. وفي هذا المقال…</p><p class="article-meta">قراءة 4 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/taif-roads/">اقرأ المقال</a></article>
+<article class="card article-card"><h2><a href="/articles/makkah-hotels-guide/">دليل فنادق مكة القريبة من الحرم 2026</a></h2><p>اختيار الفندق في مكة هو أحد أهم قرارات رحلة العمرة، لأن موقع الفندق يحدد كم ستمشي كل يوم، وكم سترتاح بين الصلوات، وكم سيكون يومك مريحاً أو متعباً. والخبر الجيد أن مكة فيها خيارات…</p><p class="article-meta">قراءة 4 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/makkah-hotels-guide/">اقرأ المقال</a></article>
+<article class="card article-card"><h2><a href="/articles/madinah-hotels-guide/">دليل فنادق المدينة القريبة من المسجد النبوي 2026</a></h2><p>بعد أيام العمرة في مكة، يتوجه كثير من الزوار إلى المدينة المنورة، حيث المسجد النبوي والسكينة التي لا توصف. واختيار الفندق في المدينة لا يقل أهمية عن اختياره في مكة، لأن موقع…</p><p class="article-meta">قراءة 5 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/madinah-hotels-guide/">اقرأ المقال</a></article>
+<article class="card article-card"><h2><a href="/articles/book-umrah-transfer/">كيف تحجز نقل عمرة من المطار إلى الفندق؟ خطوة بخطوة</a></h2><p>وصلت إلى مطار جدة لأداء العمرة، وخرجت من الصالة، فوجدت أمامك عشرات الخيارات: سيارات أجرة، وباصات، وسيارات خاصة. كيف تحجز نقل عمرة من المطار إلى الفندق بطريقة منظمة ومريحة، من دون…</p><p class="article-meta">قراءة 5 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/book-umrah-transfer/">اقرأ المقال</a></article>
+<article class="card article-card"><h2><a href="/articles/jeddah-makkah-time/">كم تستغرق الرحلة من جدة إلى مكة؟ المسافة والوقت والطريق</a></h2><p>تبلغ المسافة بين مدينة جدة ومكة المكرمة نحو 90 إلى 100 كيلومتر، حسب نقطة الانطلاق داخل جدة والطريق الذي يسلكه السائق. فإذا انطلقت من مطار الملك عبدالعزيز الدولي في جدة، فأنت تبدأ…</p><p class="article-meta">قراءة 5 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/jeddah-makkah-time/">اقرأ المقال</a></article>
+<article class="card article-card"><h2><a href="/articles/hajj-transport/">النقل في موسم الحج: كيف تختار سيارتك وماذا تتوقع؟</a></h2><p>موسم الحج ليس كأي وقت آخر في مكة. في أيام معدودة يجتمع في المدينة ملايين الحجاج من كل أنحاء العالم، فتمتلئ الطرق والفنادق والمواصلات، وتتغير حركة السير بشكل كامل. لذلك فإن النقل…</p><p class="article-meta">قراءة 5 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/hajj-transport/">اقرأ المقال</a></article>
+<article class="card article-card"><h2><a href="/articles/vip-fleet-guide/">أسطول سيارات VIP: أي سيارة تناسب عائلتك؟</a></h2><p>عندما تحجز نقلاً خاصاً من مطار جدة إلى مكة، أو من مكة إلى المدينة، فإن أول سؤال يخطر ببالك هو: أي سيارة أختار؟ فالسيارة المناسبة لشخصين ليست هي المناسبة لعائلة من سبعة أشخاص،…</p><p class="article-meta">قراءة 6 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/vip-fleet-guide/">اقرأ المقال</a></article>
+<article class="card article-card"><h2><a href="/articles/jeddah-terminals/">دليل صالات مطار جدة: من أي صالة يخرج سائقك؟</a></h2><p>مطار الملك عبدالعزيز الدولي في جدة هو البوابة الجوية الأولى لزوار مكة المكرمة، لكن كثيراً من المسافرين يتفاجؤون عند الوصول: المطار ليس صالة واحدة، بل ثلاث صالات رئيسية، هي: الصالة…</p><p class="article-meta">قراءة 5 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/jeddah-terminals/">اقرأ المقال</a></article>
+<article class="card article-card"><h2><a href="/articles/miqat-taif/">ميقات الإحرام على طريق الطائف ومكة: وادي محرم وقرن المنازل</a></h2><p>الميقات هو المكان الذي حدده الشرع لمن أراد الحج أو العمرة ليحرم منه، فلا يجوز لمن يريد النسك أن يتجاوزه دون إحرام. والطائف لها خصوصية في هذا الباب: فهي مدينة تقع على طريق مكة،…</p><p class="article-meta">قراءة 5 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/miqat-taif/">اقرأ المقال</a></article>
+<article class="card article-card"><h2><a href="/articles/ziyarat-makkah-madinah/">زيارات مكة والمدينة: الأماكن التي تستحق التوقف في طريقك</a></h2><p>كثير من الزوار يرون الرحلة بين مكة والمدينة مجرد انتقال: سيارة تقلك من فندق إلى فندق. لكن الحقيقة أن الطريق بين المدينتين، والمدينتين نفسيهما، مليئة بالأماكن التي تستحق التوقف…</p><p class="article-meta">قراءة 5 دقائق · 9 ديسمبر 2026</p><a class="btn btn-beige" href="/articles/ziyarat-makkah-madinah/">اقرأ المقال</a></article>
       </div>
     </div>
   </section>
@@ -265,6 +264,6 @@
 </nav>
 
 <script src="/js/i18n.js?v=7"></script>
-<script src="/js/main.js?v=7"></script>
+<script src="/js/main.js?v=8"></script>
 </body>
 </html>

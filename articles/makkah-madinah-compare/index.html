@@ -115,10 +115,10 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=21" />
+<link rel="preload" href="/assets/fonts/almarai-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/almarai-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/gmc-yukon-1280.webp" imagesrcset="/assets/gmc-yukon-640.webp 640w, /assets/gmc-yukon-960.webp 960w, /assets/gmc-yukon-1280.webp 1280w" imagesizes="(max-width: 856px) calc(100vw - 36px), 820px" fetchpriority="high">
+<link rel="stylesheet" href="/css/style.css?v=22" />
 </head>
 <body>
 <div class="topbar">
@@ -142,7 +142,7 @@
       </a>
     </div>
     <div class="tb-end">
-      <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language to English" title="Switch language">
+      <button type="button" class="lang-btn" id="langToggle" aria-label="EN — Switch language to English" title="Switch language">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
         <span id="langLabel">EN</span>
       </button>
@@ -156,7 +156,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
     </button>
     <a class="logo" href="/" aria-label="دربك للنقل — الرئيسية">
-      <img class="logo-img" src="/assets/logo-darbak.png" alt="شعار دربك — للنقل الموثوق، وجهتك بثقة" width="512" height="512" />
+      <img class="logo-img" src="/assets/logo-darbak.png" alt="شعار دربك — للنقل الموثوق، وجهتك بثقة" width="160" height="160" srcset="/assets/logo-darbak-160.webp 160w, /assets/logo-darbak-320.webp 320w" sizes="64px" decoding="async" />
       <span><b>دربك للنقل</b><small>رحلتك معنا.. أمان وفخامة</small></span>
     </a>
     <nav class="main" aria-label="التنقل الرئيسي">
@@ -167,9 +167,9 @@
 </header>
 
 <div class="drawer-overlay" id="drawerOverlay"></div>
-<aside class="drawer" id="sideDrawer" aria-label="القائمة الجانبية" aria-hidden="true">
+<aside class="drawer" id="sideDrawer" aria-label="القائمة الجانبية" inert>
   <div class="drawer-head">
-    <img src="/assets/logo-darbak.png" alt="شعار دربك" width="512" height="512" />
+    <img src="/assets/logo-darbak.png" alt="شعار دربك" width="160" height="160" srcset="/assets/logo-darbak-160.webp 160w, /assets/logo-darbak-320.webp 320w" sizes="64px" decoding="async" />
     <span><b>دربك للنقل</b><small>اختر وجهتك من القائمة</small></span>
     <button type="button" class="drawer-close" id="drawerClose" aria-label="إغلاق القائمة">✕</button>
   </div>
@@ -197,8 +197,8 @@
   </section>
   <section class="sec">
     <div class="wrap article">
-<div class="photo"><img src="/assets/gmc-yukon.jpg" alt="مكة إلى المدينة: قطار أم سيارة أم باص؟ مقارنة كاملة 2026" loading="lazy" /></div>
-<nav class="toc" aria-label="محتويات المقال"><h3>محتويات المقال</h3><a href="#s1">المسافة والوقت بين مكة والمدينة</a><a href="#s2">القطار: الأسرع لكن بمواعيد ثابتة</a><a href="#s3">السيارة الخاصة مع سائق: الأكثر راحة ومرونة</a><a href="#s4">الباص والحافلة: الأقل تكلفة والأكثر التزاماً بالمواعيد</a><a href="#s5">مقارنة سريعة بين الخيارات الثلاثة</a><a href="#s6">أي خيار يناسبك؟</a><a href="#faq">الأسئلة الشائعة</a></nav>
+<div class="photo"><img src="/assets/gmc-yukon.jpg" alt="مكة إلى المدينة: قطار أم سيارة أم باص؟ مقارنة كاملة 2026" srcset="/assets/gmc-yukon-640.webp 640w, /assets/gmc-yukon-960.webp 960w, /assets/gmc-yukon-1280.webp 1280w" sizes="(max-width: 856px) calc(100vw - 36px), 820px" width="1600" height="1142" decoding="async" loading="eager" fetchpriority="high" /></div>
+<nav class="toc" aria-label="محتويات المقال"><h2>محتويات المقال</h2><a href="#s1">المسافة والوقت بين مكة والمدينة</a><a href="#s2">القطار: الأسرع لكن بمواعيد ثابتة</a><a href="#s3">السيارة الخاصة مع سائق: الأكثر راحة ومرونة</a><a href="#s4">الباص والحافلة: الأقل تكلفة والأكثر التزاماً بالمواعيد</a><a href="#s5">مقارنة سريعة بين الخيارات الثلاثة</a><a href="#s6">أي خيار يناسبك؟</a><a href="#faq">الأسئلة الشائعة</a></nav>
 <h2 id="s1">المسافة والوقت بين مكة والمدينة</h2>
 <p>تبلغ المسافة بين مكة المكرمة والمدينة المنورة نحو 450 كيلومتراً، وتستغرق الرحلة بالسيارة من 4 إلى 5 ساعات حسب حالة الطريق وعدد مرات التوقف. أما قطار الحرمين السريع فيقطع المسافة في وقت أقصر بكثير، لأنه لا يتوقف في الطريق ولا يتأثر بازدحام السيارات. والباص يستغرق وقتاً أطول من السيارة عادة، لأنه يلتزم بمواعيد محددة وقد يتوقف في محطات استراحة عدة على الطريق.</p>
 <p>الطريق البري بين المدينتين طريق سريع ومستقيم في معظمه، ويمر عبر مناطق صحراوية واسعة، وفيه محطات وقود واستراحات على فترات متباعدة. لذلك من المهم أن تبدأ الرحلة وأنت مستعد: ماء، ووجبة خفيفة، وهاتف مشحون، ووقت كافٍ قبل أي موعد في المدينة.</p>
@@ -265,6 +265,6 @@
 </nav>
 
 <script src="/js/i18n.js?v=7"></script>
-<script src="/js/main.js?v=7"></script>
+<script src="/js/main.js?v=8"></script>
 </body>
 </html>
