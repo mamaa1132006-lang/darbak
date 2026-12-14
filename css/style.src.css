@@ -271,7 +271,7 @@ footer.site .bottom{border-top:1px solid rgba(184,155,127,.3);padding:16px 0 84p
 .mobilebar a.bk{color:var(--beige-d)}
 .mobilebar a.on{box-shadow:inset 0 3px 0 var(--beige)}
 @media(max-width:900px){.mobilebar{display:flex}body{padding-bottom:54px}}
-.wa-float{position:fixed;bottom:76px;inset-inline-start:18px;z-index:70;width:64px;height:64px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;padding:15px;border:3px solid #fff;box-shadow:0 10px 28px rgba(18,140,67,.55),0 4px 14px rgba(0,0,0,.28);text-decoration:none;animation:waPulse 2.4s ease-out infinite}
+.wa-float{position:fixed;bottom:76px;inset-inline-start:18px;z-index:70;width:64px;height:64px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;padding:11px;border:3px solid #fff;box-shadow:0 10px 28px rgba(18,140,67,.55),0 4px 14px rgba(0,0,0,.28);text-decoration:none;animation:waPulse 2.4s ease-out infinite}
 .wa-float svg{width:32px;height:32px;max-width:100%;max-height:100%;display:block;flex:none;margin:auto}
 .wa-float:hover{background:var(--green-d)}
 @keyframes waPulse{0%{box-shadow:0 10px 28px rgba(18,140,67,.55),0 4px 14px rgba(0,0,0,.28),0 0 0 0 rgba(31,170,85,.45)}70%{box-shadow:0 10px 28px rgba(18,140,67,.55),0 4px 14px rgba(0,0,0,.28),0 0 0 16px rgba(31,170,85,0)}100%{box-shadow:0 10px 28px rgba(18,140,67,.55),0 4px 14px rgba(0,0,0,.28),0 0 0 0 rgba(31,170,85,0)}}
@@ -355,7 +355,7 @@ footer.site .bottom{border-top:1px solid rgba(184,155,127,.3);padding:16px 0 84p
 .ts-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
 .ts-grid span{display:block;font-size:.82rem;color:#c9d2da}
 .ts-grid b{font-size:.95rem;color:#fff}
-@media(max-width:900px){.wa-float{width:52px;height:52px;padding:11px;bottom:70px}main{padding-bottom:40px}}
+@media(max-width:900px){.wa-float{width:52px;height:52px;padding:9px;bottom:70px}main{padding-bottom:40px}}
 
 /* ══════════════════════════════════════════════════════════
    10) إضافات 2026-12-09 — شريط الثقة · أداة حساب الرحلة · المقالات والصفحات المهنية
@@ -364,7 +364,7 @@ footer.site .bottom{border-top:1px solid rgba(184,155,127,.3);padding:16px 0 84p
 /* شريط الثقة في التذييل */
 .trustbar{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:30px 0 6px;border-bottom:1px solid rgba(184,155,127,.25)}
 .trust-item{display:flex;align-items:center;gap:12px}
-.trust-ic{width:46px;height:46px;flex:none;border-radius:50%;background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.45);color:var(--gold);display:grid;place-items:center;font-size:1.25rem;font-weight:800}
+.trust-item .trust-ic{width:46px;height:46px;flex:none;border-radius:50%;background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.45);color:var(--gold);display:grid;place-items:center;font-size:1.25rem;font-weight:800}
 .trust-item b{display:block;color:#fff;font-size:.98rem}
 .trust-item span{display:block;color:#c9d2da;font-size:.85rem}
 @media(max-width:640px){.trustbar{grid-template-columns:1fr;gap:10px}}
