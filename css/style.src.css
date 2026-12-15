@@ -419,3 +419,13 @@ footer.site .bottom{border-top:1px solid rgba(184,155,127,.3);padding:16px 0 84p
 .article .toc h2{font-size:1.15rem;font-weight:800;margin:0 0 8px;color:var(--ink)}
 .article .toc h2::after{content:none}
 .contact-cards h2{font-size:1.17rem}
+.contact-cards .card{padding:24px 22px;display:flex;flex-direction:column;gap:12px}
+.contact-cards .c-head{display:flex;align-items:center;gap:12px}
+.contact-cards .c-head .icon-box{margin:0}
+.contact-cards h2{margin:0}
+.contact-cards p{margin:0}
+.contact-cards ul{margin:0;padding-inline-start:20px;display:grid;gap:6px;color:var(--ink-2);line-height:1.7}
+.contact-cards li::marker{color:var(--gold)}
+.contact-cards .c-num{font-weight:800;color:var(--navy);text-align:start}
+.contact-cards .c-links{display:grid;gap:8px;font-weight:700}
+
