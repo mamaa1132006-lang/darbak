@@ -80,6 +80,16 @@ var PAGES_EN = {
            desc:"Darbak Transport terms of service: booking and confirmation via WhatsApp, price and payment, changes and cancellation, and the responsibilities of the traveller and Darbak."},
   "notfound": {title:"Page Not Found | Darbak Transport",
            desc:"The page you are looking for does not exist on the Darbak Transport website. Go to the homepage, book your trip, browse the fleet and hotels, or contact us on WhatsApp."},
+  "saudi-arabia-transport": {title:"Transport Between Saudi Cities 2026 | VIP Car with Driver in Saudi Arabia — Darbak",
+           desc:"Transport between Saudi cities with Darbak — 2026 VIP car with a private driver across Saudi Arabia: Riyadh, Dammam, Abha, Yanbu, Tabuk and AlUla, WhatsApp booking, 24/7 service."},
+  "riyadh-transport": {title:"Riyadh Transport & King Khalid Airport 2026 | VIP Car with Driver — Darbak",
+           desc:"Riyadh transport with Darbak — King Khalid Airport transfer and a 2026 VIP car with a private driver in Riyadh and between Riyadh, Makkah, Madinah and Jeddah, WhatsApp booking, 24/7."},
+  "dammam-transport": {title:"Dammam & Khobar Transport, King Fahd Airport 2026 | VIP Car with Driver — Darbak",
+           desc:"Dammam and Khobar transport with Darbak — King Fahd Airport transfer and a 2026 VIP car with a private driver in the Eastern Province and to Riyadh and Al-Ahsa, WhatsApp booking, 24/7."},
+  "abha-transport": {title:"Abha Transport & Abha Airport 2026 | VIP Car with Driver in Asir — Darbak",
+           desc:"Abha transport with Darbak — Abha Airport transfer and a 2026 VIP car with a private driver in Asir and Khamis Mushait and between Abha, Jeddah and Makkah, WhatsApp booking, 24/7."},
+  "yanbu-transport": {title:"Yanbu Transport 2026 | VIP Car with Driver to Madinah & Jeddah — Darbak",
+           desc:"Yanbu transport with Darbak — a 2026 VIP car with a private driver between Yanbu, Madinah, Jeddah and Makkah, Yanbu Airport transfer, WhatsApp booking, 24/7."},
 };
 
 var I18N = {
