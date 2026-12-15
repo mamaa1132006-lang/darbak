@@ -29,6 +29,21 @@
   var waBtn = document.getElementById("calcWa");
 
   function update(){
+    if (routeSel.value === "custom") {
+      var carOnly = CARS[paxSel.value] || CARS["1-2"];
+      document.getElementById("calcTime").textContent =
+        (typeof currentLang !== "undefined" && currentLang === "en")
+          ? "Custom route — we will confirm your trip time when booking"
+          : "مسار مخصص — نؤكد لك وقت الرحلة عند الحجز";
+      document.getElementById("calcDist").textContent = "—";
+      document.getElementById("calcCar").textContent = carOnly;
+      if (waBtn) {
+        var msgCustom = "مرحبًا، أرغب بحجز رحلة بمسار مخصص" +
+          " — عدد المسافرين: " + paxSel.options[paxSel.selectedIndex].text;
+        waBtn.href = "https://wa.me/966546301944?text=" + encodeURIComponent(msgCustom);
+      }
+      return;
+    }
     var r = ROUTES[routeSel.value] || ROUTES["jeddah-makkah"];
     var car = CARS[paxSel.value] || CARS["1-2"];
     document.getElementById("calcTime").textContent = r.time;
@@ -42,5 +57,7 @@
   }
   routeSel.addEventListener("change", update);
   paxSel.addEventListener("change", update);
+  var lt = document.getElementById("langToggle");
+  if (lt) lt.addEventListener("click", function(){ setTimeout(update, 0); });
   update();
 })();

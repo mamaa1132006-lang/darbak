@@ -1045,4 +1045,10 @@ var I18N = {
   "النقل في أبها وعسير":"Abha & Asir Transport",
   "النقل في أبها":"Abha Transport",
   "النقل في ينبع":"Yanbu Transport",
+  /* مسار مخصص في نموذج الحجز */
+  "مدينة أخرى — مسار مخصص":"Another city — custom route",
+  "مسار مخصص — مدينة أخرى":"Custom route — another city",
+  "اكتب اسم المدينة أو المسار":"Type the city or route name",
+  "مسار مخصص — نؤكد لك وقت الرحلة عند الحجز":"Custom route — we will confirm your trip time when booking",
+  "فضلاً اكتب اسم المدينة أو المسار المخصص قبل الإرسال.":"Please type your custom city or route before sending.",
 };

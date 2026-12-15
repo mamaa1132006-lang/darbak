@@ -331,6 +331,11 @@ function applyLang(lang){
   var fNameEl = document.getElementById("fName");
   if (fNameEl) fNameEl.setAttribute("placeholder",
     (lang === "en") ? "e.g. Mohammed Abdullah" : "مثال: محمد عبدالله");
+  ["fFromCustom","fToCustom"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.setAttribute("placeholder",
+      (lang === "en") ? "Type the city or route name" : "اكتب اسم المدينة أو المسار");
+  });
   /* ترجمة عنوان الصفحة ووصفها: الرئيسية عبر الموجّه، وباقي الصفحات عبر مسار الرابط */
   var _name = document.getElementById("page-home") ? currentPage() : pageKeyFromPath();
   if (PAGES[_name] && PAGES_EN[_name]) {
@@ -389,11 +394,32 @@ function updateBookPhoto(){
   bookImg.alt = (v || "مرسيدس S-Class 2026") + " — سيارة فاخرة للحجز مع دربك";
 }
 var sumIds = {sumFrom:"fFrom", sumTo:"fTo", sumDate:"fDate", sumTime:"fTime", sumCar:"fCar", sumPax:"fPax"};
+/* مسار مخصص: مدينة غير مدرجة يكتبها الزائر بنفسه */
+function cityValue(selId, customId){
+  var sel = document.getElementById(selId);
+  if (!sel) return "";
+  if (sel.value === "__custom__") {
+    var inp = document.getElementById(customId);
+    return inp ? inp.value.trim() : "";
+  }
+  return sel.value;
+}
+function toggleCustom(selId, customId){
+  var sel = document.getElementById(selId), inp = document.getElementById(customId);
+  if (!sel || !inp) return;
+  var show = sel.value === "__custom__";
+  inp.hidden = !show;
+  if (show) inp.focus();
+}
 function updateSummary(){
   Object.keys(sumIds).forEach(function(sumId){
     var el = document.getElementById(sumId);
     var src = document.getElementById(sumIds[sumId]);
-    if (el && src) el.textContent = src.value ? (currentLang === "en" ? (I18N[src.value] || src.value) : src.value) : "—";
+    if (!el || !src) return;
+    var val = src.value;
+    if (sumId === "sumFrom") val = cityValue("fFrom", "fFromCustom");
+    if (sumId === "sumTo") val = cityValue("fTo", "fToCustom");
+    el.textContent = val ? (currentLang === "en" ? (I18N[val] || val) : val) : "—";
   });
 }
 window.updateBookSummary = updateSummary;
@@ -401,15 +427,35 @@ window.updateBookSummary = updateSummary;
   var el = document.getElementById(id);
   if (el) el.addEventListener("change", function(){ updateSummary(); updateBookPhoto(); });
 });
+[["fFrom","fFromCustom"],["fTo","fToCustom"]].forEach(function(pair){
+  var sel = document.getElementById(pair[0]), inp = document.getElementById(pair[1]);
+  if (sel) sel.addEventListener("change", function(){ toggleCustom(pair[0], pair[1]); updateSummary(); });
+  if (inp) inp.addEventListener("input", updateSummary);
+});
 updateSummary();
 updateBookPhoto();
 
 document.getElementById("bookForm").addEventListener("submit", function(e){
   e.preventDefault();
   var v = function(id){ return document.getElementById(id).value.trim(); };
-  var name = v("fName"), phone = v("fPhone"), from = v("fFrom"), to = v("fTo"),
+  var name = v("fName"), phone = v("fPhone"),
+      from = cityValue("fFrom", "fFromCustom"), to = cityValue("fTo", "fToCustom"),
       date = v("fDate"), time = v("fTime"), pax = v("fPax"), carVal = v("fCar"), type = v("fType");
   var err = document.getElementById("formErr");
+  var customEmpty = (v("fFrom") === "__custom__" && !from) || (v("fTo") === "__custom__" && !to);
+  if (customEmpty) {
+    err.textContent = (currentLang === "en")
+      ? "Please type your custom city or route before sending."
+      : "فضلاً اكتب اسم المدينة أو المسار المخصص قبل الإرسال.";
+    err.style.display = "block";
+    var emptyInp = (v("fFrom") === "__custom__" && !from)
+      ? document.getElementById("fFromCustom") : document.getElementById("fToCustom");
+    if (emptyInp) { emptyInp.focus(); emptyInp.scrollIntoView({behavior:"smooth", block:"center"}); }
+    return;
+  }
+  err.textContent = (currentLang === "en")
+    ? "Please complete the required fields: name, mobile number, departure and arrival cities, and trip date and time."
+    : "فضلاً أكمل الحقول الأساسية: الاسم، رقم الجوال، مدينة الانطلاق والوصول، وتاريخ ووقت الرحلة.";
   if (!name || !phone || !from || !to || !date || !time) {
     err.style.display = "block";
     err.scrollIntoView({behavior:"smooth", block:"center"});

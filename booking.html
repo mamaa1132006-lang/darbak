@@ -234,7 +234,7 @@
       <select id="calcRoute">
         <option value="jeddah-makkah">جدة – مكة</option>
         <option value="makkah-madinah">مكة – المدينة</option>
-        <option value="taif-makkah">الطائف – مكة</option><option value="riyadh-makkah">الرياض – مكة</option><option value="riyadh-jeddah">الرياض – جدة</option><option value="riyadh-dammam">الرياض – الدمام</option><option value="jeddah-madinah">جدة – المدينة</option><option value="madinah-yanbu">المدينة – ينبع</option><option value="abha-jeddah">أبها – جدة</option>
+        <option value="taif-makkah">الطائف – مكة</option><option value="riyadh-makkah">الرياض – مكة</option><option value="riyadh-jeddah">الرياض – جدة</option><option value="riyadh-dammam">الرياض – الدمام</option><option value="jeddah-madinah">جدة – المدينة</option><option value="madinah-yanbu">المدينة – ينبع</option><option value="abha-jeddah">أبها – جدة</option><option value="custom">مسار مخصص — مدينة أخرى</option>
       </select>
     </div>
     <div class="field">
@@ -278,15 +278,17 @@
             <label for="fFrom">من مدينة</label>
             <select id="fFrom">
               <option value="">اختر المدينة</option>
-              <option>الرياض</option><option>جدة</option><option>مكة المكرمة</option><option>المدينة المنورة</option><option>الطائف</option><option>مطار جدة</option><option>مطار المدينة</option><option>مطار الطائف</option><option>الدمام</option><option>الخبر</option><option>أبها</option><option>ينبع</option><option>تبوك</option><option>العلا</option><option>الأحساء</option><option>القصيم / بريدة</option><option>حائل</option><option>جازان</option><option>نجران</option><option>مطار الملك خالد (الرياض)</option><option>مطار الملك فهد (الدمام)</option><option>مطار أبها</option><option>مطار ينبع</option>
+              <option>الرياض</option><option>جدة</option><option>مكة المكرمة</option><option>المدينة المنورة</option><option>الطائف</option><option>مطار جدة</option><option>مطار المدينة</option><option>مطار الطائف</option><option>الدمام</option><option>الخبر</option><option>أبها</option><option>ينبع</option><option>تبوك</option><option>العلا</option><option>الأحساء</option><option>القصيم / بريدة</option><option>حائل</option><option>جازان</option><option>نجران</option><option>مطار الملك خالد (الرياض)</option><option>مطار الملك فهد (الدمام)</option><option>مطار أبها</option><option>مطار ينبع</option><option value="__custom__">مدينة أخرى — مسار مخصص</option>
             </select>
+            <input id="fFromCustom" type="text" placeholder="اكتب اسم المدينة أو المسار" aria-label="اكتب اسم المدينة أو المسار" style="margin-top:8px" hidden />
           </div>
           <div class="field">
             <label for="fTo">إلى مدينة</label>
             <select id="fTo">
               <option value="">اختر المدينة</option>
-              <option>الرياض</option><option>جدة</option><option>مكة المكرمة</option><option>المدينة المنورة</option><option>الطائف</option><option>مطار جدة</option><option>مطار المدينة</option><option>مطار الطائف</option><option>الدمام</option><option>الخبر</option><option>أبها</option><option>ينبع</option><option>تبوك</option><option>العلا</option><option>الأحساء</option><option>القصيم / بريدة</option><option>حائل</option><option>جازان</option><option>نجران</option><option>مطار الملك خالد (الرياض)</option><option>مطار الملك فهد (الدمام)</option><option>مطار أبها</option><option>مطار ينبع</option>
+              <option>الرياض</option><option>جدة</option><option>مكة المكرمة</option><option>المدينة المنورة</option><option>الطائف</option><option>مطار جدة</option><option>مطار المدينة</option><option>مطار الطائف</option><option>الدمام</option><option>الخبر</option><option>أبها</option><option>ينبع</option><option>تبوك</option><option>العلا</option><option>الأحساء</option><option>القصيم / بريدة</option><option>حائل</option><option>جازان</option><option>نجران</option><option>مطار الملك خالد (الرياض)</option><option>مطار الملك فهد (الدمام)</option><option>مطار أبها</option><option>مطار ينبع</option><option value="__custom__">مدينة أخرى — مسار مخصص</option>
             </select>
+            <input id="fToCustom" type="text" placeholder="اكتب اسم المدينة أو المسار" aria-label="اكتب اسم المدينة أو المسار" style="margin-top:8px" hidden />
           </div>
           <div class="field">
             <label for="fDate">تاريخ الرحلة</label>
@@ -463,8 +465,8 @@
   <a class="wa" href="https://wa.me/966546301944?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AD%D8%AC%D8%B2%20%D8%B1%D8%AD%D9%84%D8%A9%20%D9%85%D8%B9%20%D8%AF%D8%B1%D8%A8%D9%83" target="_blank" rel="noopener">واتساب</a>
 </nav>
 
-<script src="/js/i18n.js?v=12"></script>
-  <script src="/js/main.js?v=11"></script>
-<script src="/js/trip-calculator.js?v=2"></script>
+<script src="/js/i18n.js?v=13"></script>
+  <script src="/js/main.js?v=12"></script>
+<script src="/js/trip-calculator.js?v=3"></script>
 </body>
 </html>
