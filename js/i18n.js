@@ -1037,4 +1037,12 @@ var I18N = {
   "النقل في ينبع مع دربك — سيارة VIP 2026 مع سائق خاص بين ينبع البحر وينبع الصناعية والمدينة المنورة وجدة ومكة المكرمة، وتوصيل من مطار ينبع وإليه، بموعد واضح وأجرة متفق عليها مسبقًا وحجز فوري عبر واتساب.":"Yanbu transport with Darbak — a 2026 VIP car with a private driver between Yanbu Al-Bahr, Yanbu Industrial City, Madinah, Jeddah and Makkah, and transfers from and to Yanbu Airport, at a clear time with a fare agreed in advance and instant WhatsApp booking.",
   "ينبع بوابة كثير من الزوار والمعتمرين إلى المدينة المنورة، ووجهة عمل وسياحة على ساحل البحر الأحمر. نستقبلك في المطار أو الفندق ونوصلك لباب وجهتك بسيارة خاصة بك وحدك، مع خدمة على مدار الساعة طوال أيام الأسبوع.":"Yanbu is the gateway for many visitors and Umrah pilgrims to Madinah, and a work and tourism destination on the Red Sea coast. We meet you at the airport or hotel and take you to your door in a car private to you alone, with round-the-clock service all week.",
 
+  /* روابط القوائم — صفحات مدن المملكة */
+  "مدن المملكة":"Saudi Cities",
+  "النقل بين مدن المملكة":"Transport Between Saudi Cities",
+  "النقل في الرياض":"Riyadh Transport",
+  "النقل في الدمام والخبر":"Dammam & Khobar Transport",
+  "النقل في أبها وعسير":"Abha & Asir Transport",
+  "النقل في أبها":"Abha Transport",
+  "النقل في ينبع":"Yanbu Transport",
 };
