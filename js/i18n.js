@@ -12,6 +12,11 @@ var ROUTES_EN = [
   "From Makkah to the train station and back",
   "From Taif to Makkah and back",
   "From Madinah Airport to Makkah and back",
+  "From Riyadh Airport to Makkah and back",
+  "From Riyadh to Makkah and back",
+  "From Dammam to Riyadh and back",
+  "From Abha to Makkah and back",
+  "From Yanbu to Madinah and back",
   "Custom route"
 ];
 
@@ -222,6 +227,11 @@ var I18N = {
   "من مكة إلى محطة القطار والعكس":"From Makkah to the train station and back",
   "من الطائف إلى مكة والعكس":"From Taif to Makkah and back",
   "من مطار المدينة إلى مكة والعكس":"From Madinah Airport to Makkah and back",
+  "من مطار الرياض إلى مكة والعكس":"From Riyadh Airport to Makkah and back",
+  "من الرياض إلى مكة والعكس":"From Riyadh to Makkah and back",
+  "من الدمام إلى الرياض والعكس":"From Dammam to Riyadh and back",
+  "من أبها إلى مكة والعكس":"From Abha to Makkah and back",
+  "من ينبع إلى المدينة والعكس":"From Yanbu to Madinah and back",
   "مسار مخصص":"Custom route",
   /* أوصاف الأسطول + «مع سائق محترف» + زر «احجز هذه السيارة» + الوسوم */
   "سيارة فاخرة للأفراد · مع سائق محترف":"A luxury car for individuals · with a professional driver",
