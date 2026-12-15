@@ -409,10 +409,13 @@ footer.site .bottom{border-top:1px solid rgba(184,155,127,.3);padding:16px 0 84p
 .article-card .article-meta{color:var(--ink-2);font-size:.82rem;margin:0}
 .article-card .btn{margin-top:auto;align-self:flex-start}
 /* الصفحات المهنية */
-.legal{max-width:820px;margin:0 auto}
+.legal{max-width:820px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 26px}
 .legal h2{font-size:1.35rem;font-weight:800;margin:30px 0 10px;color:var(--navy)}
-.legal p,.legal li{color:var(--ink-2)}
-.legal ul{padding-inline-start:22px;margin:0 0 14px}
+.legal h2:first-of-type{margin-top:14px}
+.legal p,.legal li{color:var(--ink-2);line-height:1.85}
+.legal ul{padding-inline-start:22px;margin:0 0 14px;display:grid;gap:7px}
+.legal li::marker{color:var(--gold)}
+@media(max-width:640px){.legal{padding:22px 18px}}
 .contact-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0}
 
 /* عناوين أعيدت مستوياتها لترتيب العناوين دون تغيير المظهر */
