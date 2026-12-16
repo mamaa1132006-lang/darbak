@@ -465,3 +465,93 @@ footer.site .bottom{border-top:1px solid rgba(184,155,127,.3);padding:16px 0 84p
 .contact-cards .c-num{font-weight:800;color:var(--navy);text-align:start}
 .contact-cards .c-links{display:grid;gap:8px;font-weight:700}
 
+/* ══════════════════════════════════════════════════════════
+   11) حركات 2026-12-17 — مختلفة لكل نوع صفحة، خفيفة ومتناسقة
+   المسارات: طريق يمشي وخطوات تُرسم · المقالات: تقدم قراءة ومحطات فهرس
+   فهرس المقالات: بطاقات مرقمة. تفعيل JS حسب نوع الصفحة، وبدونه سكون كامل.
+   ══════════════════════════════════════════════════════════ */
+.fx-rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.61,.36,1)}
+.fx-rv-l{transform:translateX(26px)}
+.fx-rv-r{transform:translateX(-26px)}
+.fx-rv-s{transform:translateY(16px) scale(.97)}
+.fx-rv.fx-in{opacity:1;transform:none}
+/* المسارات: خط طريق متقطع يمشي تحت عنوان البطل */
+.fx-road{position:relative;max-width:560px;height:22px;margin:24px auto 0}
+.fx-road::before{content:"";position:absolute;left:12px;right:12px;top:50%;height:3px;margin-top:-1.5px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--gold) 0 14px,rgba(201,162,39,0) 14px 26px);animation:fxRoad 1.1s linear infinite}
+@keyframes fxRoad{to{background-position-x:26px}}
+.fx-road i{position:absolute;top:50%;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,162,39,.22)}
+.fx-road i:first-child{inset-inline-start:0}
+.fx-road i:last-child{inset-inline-end:0;width:15px;height:15px;margin-top:-7.5px;background:#fff;border:3px solid var(--gold);box-sizing:border-box}
+.fx-route .page-hero h1{animation:fxRise .7s ease both}
+.fx-route .page-hero p{animation:fxRise .7s ease .12s both}
+.fx-route .page-hero .cta{animation:fxRise .7s ease .24s both}
+@keyframes fxRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* المسارات: أيقونات المزايا تنبض عند وصول بطاقتها */
+.fx-route .why.fx-in .icon-box{animation:fxPop .55s ease both}
+@keyframes fxPop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+/* المسارات: خط ذهبي يرسم نفسه بين خطوات الرحلة والدوائر تُضاء بالترتيب */
+.fx-route .steps{position:relative}
+.fx-route .step{position:relative;z-index:1}
+.fx-route .step b{transition:background .45s ease,color .45s ease,box-shadow .45s ease}
+.fx-route .steps.fx-in .step b{background:var(--gold);color:var(--navy-deep);box-shadow:0 0 0 5px var(--gold-soft)}
+.fx-route .steps.fx-in .step:nth-child(2) b{transition-delay:.35s}
+.fx-route .steps.fx-in .step:nth-child(3) b{transition-delay:.7s}
+@media(min-width:641px){
+  .fx-route .steps::before,.fx-route .steps::after{content:"";position:absolute;top:37px;inset-inline:17%;height:3px;border-radius:3px}
+  .fx-route .steps::before{background:repeating-linear-gradient(90deg,var(--beige) 0 10px,rgba(184,155,127,0) 10px 20px);opacity:.55}
+  .fx-route .steps::after{background:linear-gradient(90deg,var(--gold),var(--beige));transform:scaleX(0);transform-origin:right;transition:transform 1.15s ease .1s}
+  html[dir="ltr"] .fx-route .steps::after{transform-origin:left}
+  .fx-route .steps.fx-in::after{transform:scaleX(1)}
+}
+/* المسارات: خط عناوين الأقسام يتمدد */
+.fx-route .sec-head .line{transform:scaleX(0);transition:transform .7s ease .1s}
+.fx-route .sec-head.fx-in .line{transform:scaleX(1)}
+/* المسارات: رفع خفيف عند المرور للسيارات وبطاقات المسارات المشابهة */
+@media(hover:hover){
+  .fx-route .car:hover{transform:translateY(-5px)}
+  .fx-route .car .photo img{transition:transform .5s ease}
+  .fx-route .car:hover .photo img{transform:scale(1.04)}
+  .fx-route .route:hover{transform:translateY(-4px)}
+}
+.fx-route .route{position:relative;overflow:hidden}
+.fx-route .route::before{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--beige));transform:scaleX(0);transform-origin:right;transition:transform .45s ease}
+html[dir="ltr"] .fx-route .route::before{transform-origin:left}
+.fx-route .route:hover::before,.fx-route .route:focus-within::before{transform:scaleX(1)}
+/* المسارات: سؤال مفتوح بحد ذهبي */
+.fx-route .faq details{transition:border-color .3s ease,box-shadow .3s ease}
+.fx-route .faq details[open]{border-color:var(--beige);box-shadow:inset -3px 0 0 var(--gold),var(--shadow)}
+html[dir="ltr"] .fx-route .faq details[open]{box-shadow:inset 3px 0 0 var(--gold),var(--shadow)}
+.fx-route .faq details[open] summary::after{color:var(--gold)}
+/* المقالات: شريط تقدم قراءة ذهبي */
+.fx-progress{position:fixed;top:0;inset-inline:0;height:4px;z-index:95;background:linear-gradient(90deg,var(--gold),var(--beige));transform:scaleX(0);transform-origin:right;pointer-events:none}
+html[dir="ltr"] .fx-progress{transform-origin:left}
+/* المقالات: فهرس بمحطات وتمييز القسم الحالي */
+.fx-article .toc a{position:relative;padding-inline-start:24px;transition:color .25s ease}
+.fx-article .toc a::before{content:"";position:absolute;inset-inline-start:2px;top:50%;width:9px;height:9px;border-radius:50%;border:2px solid var(--beige);background:var(--surface);transform:translateY(-50%);transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
+.fx-article .toc a.fx-cur{color:var(--brown-d)}
+.fx-article .toc a.fx-cur::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
+/* المقالات: خط العنوان يتمدد عند وصوله */
+.fx-article .article h2::after{transform:scaleX(0);transform-origin:right;transition:transform .6s ease .15s}
+html[dir="ltr"] .fx-article .article h2::after{transform-origin:left}
+.fx-article .article h2.fx-in::after{transform:scaleX(1)}
+.fx-article .article .toc h2::after{content:none}
+@media(hover:hover){
+  .fx-article .article tbody tr{transition:background .25s ease}
+  .fx-article .article tbody tr:hover{background:var(--bg-soft)}
+  .fx-article .article .related{transition:transform .35s ease,box-shadow .35s ease}
+  .fx-article .article .related:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+}
+/* فهرس المقالات: بطاقات مرقمة بشارة ذهبية وخط يمسح أعلاها */
+.fx-articles .articles-grid{counter-reset:fxcard}
+.fx-articles .article-card{position:relative;overflow:hidden}
+.fx-articles .article-card::before{counter-increment:fxcard;content:counter(fxcard,decimal-leading-zero);position:absolute;top:14px;inset-inline-end:14px;background:var(--gold);color:var(--navy-deep);font-weight:800;font-size:.8rem;line-height:1.5;border-radius:999px;padding:1px 10px}
+.fx-articles .article-card h2{padding-inline-end:54px}
+.fx-articles .article-card::after{content:"";position:absolute;top:0;inset-inline:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--beige));transform:scaleX(0);transform-origin:right;transition:transform .45s ease}
+html[dir="ltr"] .fx-articles .article-card::after{transform-origin:left}
+.fx-articles .article-card:hover::after,.fx-articles .article-card:focus-within::after{transform:scaleX(1)}
+@media(hover:hover){.fx-articles .article-card:hover{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){
+  .fx-rv{opacity:1;transform:none;transition:none}
+  .fx-road::before,.fx-route .page-hero h1,.fx-route .page-hero p,.fx-route .page-hero .cta,.fx-route .why.fx-in .icon-box{animation:none}
+  .fx-route .sec-head .line,.fx-route .steps::after,.fx-article .article h2::after{transform:scaleX(1);transition:none}
+}

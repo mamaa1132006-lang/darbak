@@ -526,3 +526,84 @@ document.getElementById("bookForm").addEventListener("submit", function(e){
   window.addEventListener("resize", onScroll, { passive: true });
   update();
 })();
+
+/* ── 11) حركات حسب نوع الصفحة: مسارات / مقالات / فهرس مقالات ── */
+(function(){
+  var path = window.location.pathname;
+  var routes = ["jeddah-to-makkah","makkah-to-madinah","taif-airport-transfer","hajj-umrah-transport","saudi-arabia-transport","riyadh-transport","dammam-transport","abha-transport","yanbu-transport"];
+  var type = null;
+  routes.forEach(function(r){ if (path.indexOf("/" + r + "/") !== -1) type = "route"; });
+  if (/\/articles\/[^/]+\//.test(path)) type = "article";
+  if (/\/articles\/?$/.test(path)) type = "articles";
+  if (!type) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("fx-" + type);
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add("fx-in"); io.unobserve(e.target); }
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  function reveal(selector, variant, staggerStep){
+    document.querySelectorAll(selector).forEach(function(el, i){
+      el.classList.add("fx-rv");
+      if (variant) el.classList.add(typeof variant === "function" ? variant(i) : variant);
+      if (staggerStep) el.style.transitionDelay = ((i % 6) * staggerStep) + "ms";
+      io.observe(el);
+    });
+  }
+  if (type === "route") {
+    var heroWrap = document.querySelector(".page-hero .wrap");
+    if (heroWrap) {
+      var road = document.createElement("div");
+      road.className = "fx-road"; road.setAttribute("aria-hidden", "true");
+      road.innerHTML = "<i></i><i></i>";
+      heroWrap.appendChild(road);
+    }
+    reveal(".grid-why .why", null, 70);
+    reveal(".steps .step", null, 90);
+    document.querySelectorAll(".steps").forEach(function(el){ io.observe(el); });
+    reveal(".grid-fleet .car", function(i){ return i % 2 ? "fx-rv-r" : "fx-rv-l"; }, 60);
+    reveal(".grid-routes .route", "fx-rv-s", 60);
+    reveal(".articles-grid .article-card", "fx-rv-s", 60);
+    document.querySelectorAll(".sec-head").forEach(function(el){ io.observe(el); });
+  }
+  if (type === "article") {
+    var bar = document.createElement("div");
+    bar.className = "fx-progress"; bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+    var ticking = false;
+    function updateBar(){
+      ticking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+    }
+    window.addEventListener("scroll", function(){
+      if (!ticking) { ticking = true; requestAnimationFrame(updateBar); }
+    }, { passive: true });
+    window.addEventListener("resize", updateBar, { passive: true });
+    updateBar();
+    reveal(".article > h2", null, 0);
+    reveal(".article .related", "fx-rv-s", 0);
+    var tocLinks = {};
+    document.querySelectorAll(".toc a[href^='#']").forEach(function(a){
+      tocLinks[a.getAttribute("href").slice(1)] = a;
+    });
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        Object.keys(tocLinks).forEach(function(k){ tocLinks[k].classList.remove("fx-cur"); });
+        var link = tocLinks[e.target.id];
+        if (link) link.classList.add("fx-cur");
+      });
+    }, { rootMargin: "-15% 0px -70% 0px" });
+    Object.keys(tocLinks).forEach(function(id){
+      var sec = document.getElementById(id);
+      if (sec) spy.observe(sec);
+    });
+  }
+  if (type === "articles") {
+    reveal(".articles-grid .article-card", "fx-rv-s", 70);
+  }
+})();
