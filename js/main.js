@@ -489,3 +489,40 @@ document.getElementById("bookForm").addEventListener("submit", function(e){
   window.open(waLink(lines.join("\n")), "_blank");
 });
 })();
+
+/* ── 10) «من نحن» رحلة تمرير: خط ذهبي يمتلئ ومحطات تُضاء بالترتيب ── */
+(function(){
+  var journey = document.getElementById("aboutJourney");
+  if (!journey) return;
+  var stations = journey.querySelectorAll(".j-station");
+  var bead = document.createElement("span");
+  bead.className = "j-bead"; bead.setAttribute("aria-hidden", "true");
+  journey.appendChild(bead);
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) {
+    journey.style.setProperty("--jp", "1");
+    stations.forEach(function(s){ s.classList.add("on"); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); }
+    });
+  }, { rootMargin: "0px 0px -18% 0px", threshold: 0.25 });
+  stations.forEach(function(s){ io.observe(s); });
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var r = journey.getBoundingClientRect();
+    var mid = window.innerHeight * 0.62;
+    var p = (mid - r.top) / Math.max(r.height, 1);
+    p = Math.min(1, Math.max(0, p));
+    journey.style.setProperty("--jp", p.toFixed(4));
+  }
+  function onScroll(){
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  update();
+})();

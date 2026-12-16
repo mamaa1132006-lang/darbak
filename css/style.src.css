@@ -232,6 +232,39 @@ html[dir="rtl"] .drawer nav a.on{box-shadow:inset -3px 0 0 var(--beige)}
 .photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
 .photo img{width:100%;height:100%;object-fit:cover}
 .about .photo img{max-height:360px}
+
+/* «من نحن» رحلة تمرير: خط ذهبي يمتلئ ومحطات تُضاء بالترتيب */
+.about .j-intro{max-width:760px;margin:0 auto 34px;text-align:center;font-size:1.05rem}
+.journey{--jp:0;position:relative;list-style:none;margin:0 auto;padding:6px 0;max-width:980px}
+.journey::before,.journey::after{content:"";position:absolute;top:14px;bottom:14px;inset-inline-start:21px;width:3px;border-radius:3px}
+.journey::before{background:var(--line)}
+.journey::after{background:linear-gradient(var(--gold),var(--beige));transform-origin:top;transform:scaleY(var(--jp))}
+.j-station{position:relative;padding-inline-start:64px;margin:0 0 26px;opacity:.52;transition:opacity .5s ease}
+.j-station:last-child{margin-bottom:6px}
+.j-station.on{opacity:1}
+.j-dot{position:absolute;inset-inline-start:0;top:14px;width:45px;height:45px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.05rem;color:var(--beige-d);background:var(--surface);border:2px solid var(--line);z-index:1;transition:background .45s ease,color .45s ease,border-color .45s ease,box-shadow .45s ease}
+.j-station.on .j-dot{background:var(--gold);border-color:var(--gold);color:var(--navy-deep);box-shadow:0 0 0 6px var(--gold-soft),0 6px 16px rgba(201,162,39,.35)}
+.j-card{background:var(--bg-soft);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 1px 0 rgba(44,62,80,.04),0 10px 26px -18px rgba(44,62,80,.35)}
+.j-card h3{margin:0 0 6px;font-size:1.28rem;font-weight:800;color:var(--navy);text-wrap:balance}
+.j-card p{margin:0;color:var(--ink-2)}
+.j-photo{margin-top:14px}
+.j-photo img{width:100%;height:auto;max-height:none;object-fit:contain;display:block}
+.about .j-path{text-align:center;margin:26px 0 14px}
+.about .j-cta{text-align:center;margin:0}
+.j-bead{position:absolute;inset-inline-start:22.5px;top:calc(14px + var(--jp)*(100% - 28px));width:13px;height:13px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px var(--gold-soft),0 2px 8px rgba(201,162,39,.55);margin-inline-start:-6.5px;transform:translateY(-50%);z-index:2;pointer-events:none}
+@media(min-width:821px){.j-bead{inset-inline-start:50%}}
+@media(min-width:821px){
+  .journey::before,.journey::after{inset-inline-start:50%;margin-inline-start:-1.5px}
+  .j-station{width:50%;padding-inline-start:0;margin-bottom:34px}
+  .j-station:nth-child(odd){margin-inline-start:0;padding-inline-end:56px;text-align:end}
+  .j-station:nth-child(even){margin-inline-start:50%;padding-inline-start:56px}
+  .j-station:nth-child(odd) .j-dot{inset-inline-start:auto;inset-inline-end:-23px}
+  .j-station:nth-child(even) .j-dot{inset-inline-start:-23px}
+  .j-station:nth-child(odd) .j-card{text-align:start}
+}
+@media(prefers-reduced-motion:reduce){
+  .j-station,.j-dot{transition:none}
+}
 .filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
 .filters button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink-2);font-family:inherit;font-weight:800;border-radius:999px;padding:8px 20px;cursor:pointer;font-size:.95rem}
 .filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
