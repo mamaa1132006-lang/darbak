@@ -527,7 +527,7 @@ document.getElementById("bookForm").addEventListener("submit", function(e){
   update();
 })();
 
-/* ── 11) حركات حسب نوع الصفحة: مسارات / مقالات / فهرس مقالات ── */
+/* ── 11) حركات حسب نوع الصفحة: رئيسية / مسارات / مقالات / فهرس مقالات ── */
 (function(){
   var path = window.location.pathname;
   var routes = ["jeddah-to-makkah","makkah-to-madinah","taif-airport-transfer","hajj-umrah-transport","saudi-arabia-transport","riyadh-transport","dammam-transport","abha-transport","yanbu-transport"];
@@ -535,23 +535,43 @@ document.getElementById("bookForm").addEventListener("submit", function(e){
   routes.forEach(function(r){ if (path.indexOf("/" + r + "/") !== -1) type = "route"; });
   if (/\/articles\/[^/]+\//.test(path)) type = "article";
   if (/\/articles\/?$/.test(path)) type = "articles";
+  if (path === "/" || path === "/index.html") type = "home";
+  var subs = {"fleet":"fleet","hotels":"hotels","booking.html":"booking","contact":"contact","faq":"faq","privacy-policy":"legal","terms-of-service":"legal","404.html":"notfound"};
+  Object.keys(subs).forEach(function(k){ if (path.indexOf("/" + k) !== -1) type = subs[k]; });
   if (!type) return;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || !("IntersectionObserver" in window)) return;
   document.documentElement.classList.add("fx-" + type);
+  if (["fleet","hotels","booking","contact","faq","legal","notfound"].indexOf(type) !== -1) document.documentElement.classList.add("fx-sub");
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if (e.isIntersecting) { e.target.classList.add("fx-in"); io.unobserve(e.target); }
     });
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+  var pending = [];
   function reveal(selector, variant, staggerStep){
     document.querySelectorAll(selector).forEach(function(el, i){
       el.classList.add("fx-rv");
       if (variant) el.classList.add(typeof variant === "function" ? variant(i) : variant);
       if (staggerStep) el.style.transitionDelay = ((i % 6) * staggerStep) + "ms";
       io.observe(el);
+      pending.push(el);
     });
   }
+  /* شبكة أمان للتمرير السريع: ما تجاوزه الزائر يظهر فورًا */
+  var sweepTick = false;
+  function sweep(){
+    sweepTick = false;
+    var limit = window.innerHeight * 0.94;
+    pending = pending.filter(function(el){
+      if (el.classList.contains("fx-in")) return false;
+      if (el.getBoundingClientRect().top < limit) { el.classList.add("fx-in"); io.unobserve(el); return false; }
+      return true;
+    });
+  }
+  window.addEventListener("scroll", function(){
+    if (!sweepTick) { sweepTick = true; requestAnimationFrame(sweep); }
+  }, { passive: true });
   if (type === "route") {
     var heroWrap = document.querySelector(".page-hero .wrap");
     if (heroWrap) {
@@ -605,5 +625,101 @@ document.getElementById("bookForm").addEventListener("submit", function(e){
   }
   if (type === "articles") {
     reveal(".articles-grid .article-card", "fx-rv-s", 70);
+  }
+  if (type === "home") {
+    document.querySelectorAll("main section:not(#about) .sec-head").forEach(function(el){ io.observe(el); });
+    reveal("#routes .route", function(i){ return i % 2 ? "fx-rv-t2" : "fx-rv-t"; }, 70);
+    reveal(".grid-why .why", null, 80);
+    var grids = document.querySelectorAll(".grid-why");
+    if (grids[1]) {
+      var stepsGrid = grids[1];
+      stepsGrid.classList.add("fx-steps-grid"); io.observe(stepsGrid);
+      var stepsSec = stepsGrid.closest("section");
+      if (stepsSec) stepsSec.classList.add("fx-book-steps");
+      var bead = document.createElement("span");
+      bead.className = "fx-step-bead"; bead.setAttribute("aria-hidden", "true");
+      stepsGrid.appendChild(bead);
+      var ticking2 = false;
+      function updateSteps(){
+        ticking2 = false;
+        var r = stepsGrid.getBoundingClientRect();
+        var mid = window.innerHeight * 0.62;
+        var p = (mid - r.top) / Math.max(r.height, 1);
+        p = Math.min(1, Math.max(0, p));
+        stepsGrid.style.setProperty("--bp", p.toFixed(4));
+      }
+      window.addEventListener("scroll", function(){
+        if (!ticking2) { ticking2 = true; requestAnimationFrame(updateSteps); }
+      }, { passive: true });
+      window.addEventListener("resize", updateSteps, { passive: true });
+      updateSteps();
+    }
+    reveal("#fleet .car", "fx-rv-s", 55);
+    reveal("#services .svc", "fx-rv-slow", 110);
+    var svcGrid = document.querySelector("#services .grid-svc");
+    if (svcGrid) io.observe(svcGrid);
+    reveal("section:not(#routes) .grid-routes .route", "fx-rv-s", 60);
+    var mainSec = null;
+    document.querySelectorAll("main section .sec-head h2").forEach(function(h){
+      var t = h.textContent.trim();
+      if (t === "مساراتنا الرئيسية" || t === "Our Main Routes") mainSec = h.closest("section");
+    });
+    if (mainSec) {
+      mainSec.classList.add("fx-main-routes");
+      var mWrap = mainSec.querySelector(".wrap");
+      var mGrid = document.createElement("div");
+      mGrid.className = "fx-main-grid";
+      var mLinks = [
+        ["/booking.html?route=" + encodeURIComponent("من مطار جدة إلى مكة والعكس"), "/jeddah-to-makkah/", "تفاصيل المسار"],
+        ["/booking.html?route=" + encodeURIComponent("من مكة إلى المدينة المنورة"), "/makkah-to-madinah/", "تفاصيل المسار"],
+        ["/booking.html?route=" + encodeURIComponent("من الطائف إلى مكة والعكس"), "/taif-airport-transfer/", "تفاصيل المسار"],
+        ["/booking.html", "https://wa.me/966546301944", "واتساب"]
+      ];
+      var mHeads = Array.prototype.slice.call(mWrap.querySelectorAll(":scope > h3"));
+      mHeads.forEach(function(h3, i){
+        var card = document.createElement("article");
+        card.className = "fx-ticket";
+        var road = document.createElement("div");
+        road.className = "fx-ticket-road"; road.setAttribute("aria-hidden", "true");
+        road.innerHTML = "<i></i><i></i>";
+        var p = h3.nextElementSibling;
+        mWrap.insertBefore(card, h3);
+        card.appendChild(h3);
+        card.appendChild(road);
+        if (p && p.tagName === "P") card.appendChild(p);
+        var actions = document.createElement("div");
+        actions.className = "fx-ticket-actions";
+        var link = mLinks[i] || mLinks[3];
+        actions.innerHTML = '<a class="fx-ticket-book" href="' + link[0] + '">احجز الآن</a>' +
+          '<a class="fx-ticket-more" href="' + link[1] + '">' + link[2] + "</a>";
+        card.appendChild(actions);
+        mGrid.appendChild(card);
+      });
+      mWrap.appendChild(mGrid);
+      reveal(".fx-main-grid .fx-ticket", "fx-rv-s", 80);
+    }
+    reveal("main .sec > .wrap > h3", null, 0);
+    reveal("#faq details", null, 45);
+  }
+  if (["fleet","hotels","booking","contact","faq","legal","notfound"].indexOf(type) !== -1) {
+    document.querySelectorAll(".sec-head").forEach(function(el){ io.observe(el); });
+    reveal(".grid-routes .route", "fx-rv-s", 60);
+    reveal(".grid-why .why", null, 80);
+    reveal("main .sec > .wrap > h3", null, 0);
+    reveal(".faq details", null, 45);
+    if (type === "fleet") reveal(".grid-fleet .car", function(i){ return i % 2 ? "fx-rv-r" : "fx-rv-l"; }, 55);
+    if (type === "hotels") {
+      reveal(".hotel-card", "fx-rv-s", 65);
+      document.querySelectorAll(".hotel-group h2").forEach(function(el){ io.observe(el); });
+    }
+    if (type === "booking") {
+      reveal(".steps .step", null, 90);
+      document.querySelectorAll(".steps").forEach(function(el){ io.observe(el); });
+      reveal(".calc", "fx-rv-s", 0);
+      reveal(".book-card", "fx-rv-s", 0);
+      reveal(".field", null, 40);
+    }
+    if (type === "contact") reveal(".contact-cards .card", "fx-rv-s", 70);
+    if (type === "legal") reveal(".legal h2", null, 0);
   }
 })();
