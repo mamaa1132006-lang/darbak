@@ -576,6 +576,10 @@ document.getElementById("bookForm").addEventListener("submit", function(e){
   window.addEventListener("scroll", function(){
     if (!sweepTick) { sweepTick = true; requestAnimationFrame(sweep); }
   }, { passive: true });
+  /* الإخفاء يبدأ من هنا فقط: بلا JS أو عند فشل السكربت قبل هذه النقطة يبقى المحتوى ظاهرًا */
+  document.documentElement.classList.add("fx-reveal-on");
+  window.addEventListener("load", sweep);
+  setTimeout(sweep, 1200);
   reveal(".g-box", null, 55); /* صناديق المحطات: مكوّن مشترك واحد لكل الصفحات */
   if (type === "route") {
     var heroWrap = document.querySelector(".page-hero .wrap");

@@ -87,6 +87,8 @@ html,body{overflow-x:hidden} /* منع خروج الصفحة عن مسارها �
 html,body{overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
+/* حلقة تركيز لوحة المفاتيح في كل الموقع — تظهر للتنقل بالكيبورد فقط */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 button,select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.75rem}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 h1,h2,h3,h4{line-height:1.35;margin:0}
@@ -156,7 +158,7 @@ nav.main a.on{color:var(--ink);background:var(--gold-soft);box-shadow:inset 0 -3
 .mb-lines i:nth-child(2){top:7.2px;width:15px;background:var(--gold)}
 .mb-lines i:nth-child(3){top:14.4px;width:23px}
 .menu-btn:hover .mb-lines i:nth-child(2){width:23px}
-.mb-label{font:inherit;font-weight:800;font-size:.98rem;line-height:1;letter-spacing:.2px}
+.mb-label{font:inherit;font-weight:800;font-size:.98rem;line-height:1;}
 .menu-btn[aria-expanded="true"]{background:#fff;color:var(--ink)}
 .menu-btn[aria-expanded="true"] .mb-lines i{background:var(--ink)}
 .menu-btn[aria-expanded="true"] .mb-lines i:nth-child(1){transform:translateY(7.2px) rotate(45deg)}
@@ -373,7 +375,7 @@ footer.site .bottom{border-top:1px solid rgba(184,155,127,.3);padding:16px 0 84p
 .hotel-body h3{font-size:1.08rem;font-weight:800;color:#fff}
 .hotel-body p{color:#fff;font-size:.92rem;margin:0}
 .hotel-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.88rem}
-.hotel-meta .stars{color:var(--gold);font-weight:800;letter-spacing:1px}
+.hotel-meta .stars{color:var(--gold);font-weight:800}
 .hotel-meta .dist{color:#d7dee6}
 .hotel-actions{display:flex;gap:10px;margin-top:auto}
 .hotel-actions .btn{flex:1;padding:11px 10px}
@@ -489,10 +491,10 @@ footer.site .bottom{border-top:1px solid rgba(184,155,127,.3);padding:16px 0 84p
    المسارات: طريق يمشي وخطوات تُرسم · المقالات: تقدم قراءة ومحطات فهرس
    فهرس المقالات: بطاقات مرقمة. تفعيل JS حسب نوع الصفحة، وبدونه سكون كامل.
    ══════════════════════════════════════════════════════════ */
-.fx-rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.61,.36,1)}
-.fx-rv-l{transform:translateX(26px)}
-.fx-rv-r{transform:translateX(-26px)}
-.fx-rv-s{transform:translateY(16px) scale(.97)}
+.fx-reveal-on .fx-rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.61,.36,1)}
+.fx-reveal-on .fx-rv-l{transform:translateX(26px)}
+.fx-reveal-on .fx-rv-r{transform:translateX(-26px)}
+.fx-reveal-on .fx-rv-s{transform:translateY(16px) scale(.97)}
 .fx-rv.fx-in{opacity:1;transform:none}
 /* المسارات: خط طريق متقطع يمشي تحت عنوان البطل */
 .fx-road{position:relative;max-width:560px;height:22px;margin:24px auto 0}
@@ -570,7 +572,7 @@ html[dir="ltr"] .fx-articles .article-card::after{transform-origin:left}
 .fx-articles .article-card:hover::after,.fx-articles .article-card:focus-within::after{transform:scaleX(1)}
 @media(hover:hover){.fx-articles .article-card:hover{transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){
-  .fx-rv{opacity:1;transform:none;transition:none}
+  .fx-reveal-on .fx-rv{opacity:1;transform:none;transition:none}
   .fx-road::before,.fx-route .page-hero h1,.fx-route .page-hero p,.fx-route .page-hero .cta,.fx-route .why.fx-in .icon-box{animation:none}
   .fx-route .sec-head .line,.fx-route .steps::after,.fx-article .article h2::after{transform:scaleX(1);transition:none}
 }
@@ -582,9 +584,9 @@ html[dir="ltr"] .fx-articles .article-card::after{transform-origin:left}
    خدمة الحجاج والمعتمرين: خط هادئ يرسم نفسه · خطوات الحجز: خط يصل البطاقات
    «من نحن» لا تُمس. تفعيل JS، وبدونه أو مع تقليل الحركة سكون كامل.
    ══════════════════════════════════════════════════════════ */
-.fx-rv-t{transform:translateY(26px) rotate(.7deg)}
-.fx-rv-t2{transform:translateY(26px) rotate(-.7deg)}
-.fx-rv-slow{transition-duration:.9s,.9s}
+.fx-reveal-on .fx-rv-t{transform:translateY(26px) rotate(.7deg)}
+.fx-reveal-on .fx-rv-t2{transform:translateY(26px) rotate(-.7deg)}
+.fx-reveal-on .fx-rv-slow{transition-duration:.9s,.9s}
 .fx-home main section:not(#about) .sec-head .line{transform:scaleX(0);transition:transform .7s ease .1s}
 .fx-home main section:not(#about) .sec-head.fx-in .line{transform:scaleX(1)}
 /* البطل: صعود متتابع وصورة تهدأ من تكبير خفيف */
@@ -965,7 +967,7 @@ html[dir="ltr"] .drawer nav a:hover{transform:translateX(4px)}
 .drawer nav a.on{background:rgba(201,162,39,.2);color:#fff;box-shadow:inset 3px 0 0 var(--gold)}
 html[dir="rtl"] .drawer nav a.on{box-shadow:inset -3px 0 0 var(--gold)}
 .drawer nav a .arr{color:var(--gold)}
-.drawer-group{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:.8rem;font-weight:800;letter-spacing:.4px;padding:16px 14px 7px}
+.drawer-group{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:.8rem;font-weight:800;padding:16px 14px 7px}
 .drawer-group::after{content:"";flex:1;height:1px;background:linear-gradient(to left,rgba(201,162,39,.55),transparent)}
 html[dir="ltr"] .drawer-group::after{background:linear-gradient(to right,rgba(201,162,39,.55),transparent)}
 .drawer-foot{padding:14px 18px 18px;border-top:1px solid rgba(201,162,39,.28)}
