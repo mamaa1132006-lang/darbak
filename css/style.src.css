@@ -987,3 +987,24 @@ html[dir="ltr"] .drawer-group::after{background:linear-gradient(to right,rgba(20
 .article .photo img{border-radius:18px;border-bottom:4px solid var(--gold)}
 .page-hero .g-chunk{color:#dbe4ec}
 .page-hero .g-chunk.g-lead{color:#fff}
+
+/* موقع الالتقاط الاختياري في نموذج الحجز */
+.loc-box{background:var(--bg-soft);border:1.5px solid var(--beige);border-radius:14px;padding:18px;margin-top:18px}
+.loc-box .form-sec{margin-top:0}
+.loc-hint{margin:0 0 14px;color:var(--ink-2);font-size:.94rem}
+.loc-btn{display:inline-flex;align-items:center;gap:9px;background:var(--navy);color:#fff;border:2px solid var(--gold);border-radius:999px;padding:12px 22px;font-family:inherit;font-size:1rem;font-weight:800;cursor:pointer;transition:background .2s ease,transform .2s ease}
+.loc-btn:hover{background:var(--navy-2)}
+.loc-btn:active{transform:scale(.98)}
+.loc-btn:disabled{opacity:.65;cursor:wait}
+.loc-btn .ic{width:20px;height:20px;fill:var(--gold);flex:none}
+.loc-btn.loc-ok{background:var(--navy-deep)}
+.loc-status{margin:12px 0 0;font-size:.92rem;font-weight:700}
+.loc-status:empty{margin:0}
+.loc-status-ok{color:var(--navy)}
+.loc-status-err{color:#a11}
+.loc-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.loc-act{background:#fff;border:1.5px solid var(--beige);color:var(--navy);border-radius:999px;padding:8px 18px;font-family:inherit;font-size:.92rem;font-weight:800;cursor:pointer}
+.loc-act:hover{background:var(--beige-soft)}
+.loc-remove{border-color:#e3b3b3;color:#a11}
+.loc-note{margin-top:16px}
+@media(max-width:640px){.loc-box{padding:16px 14px}.loc-btn{width:100%;justify-content:center}}

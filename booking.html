@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/almarai-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/almarai-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/almarai-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=40" />
+<link rel="stylesheet" href="/css/style.css?v=41" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -326,6 +326,23 @@
             </select>
           </div>
         </div>
+        <div class="loc-box">
+          <h3 class="form-sec">موقع الالتقاط (اختياري)</h3>
+          <p class="loc-hint">أرسل موقعك الحالي عشان يجيك السائق وياخذك من مكانك بالضبط. يُرفق رابط موقعك مع رسالة الحجز في واتساب فقط، ولا يُحفظ ولا يُرسل لأي مكان آخر.</p>
+          <button type="button" class="btn loc-btn" id="locBtn">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            <span id="locBtnText">إرسال موقعي الحالي</span>
+          </button>
+          <p class="loc-status" id="locStatus" aria-live="polite"></p>
+          <div class="loc-actions" id="locActions" hidden>
+            <button type="button" class="loc-act" id="locUpdate">تحديث الموقع</button>
+            <button type="button" class="loc-act loc-remove" id="locRemove">إزالة الموقع</button>
+          </div>
+          <div class="field loc-note">
+            <label for="fPickupNote">أو اكتب مكان الالتقاط (اختياري)</label>
+            <input id="fPickupNote" type="text" placeholder="مثال: بوابة الفندق الرئيسية، حي العزيزية" />
+          </div>
+        </div>
         <div class="trip-summary" id="tripSummary">
           <h3>ملخص رحلتك</h3>
           <div class="ts-grid">
@@ -468,8 +485,8 @@
   <a class="wa" href="https://wa.me/966546301944?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AD%D8%AC%D8%B2%20%D8%B1%D8%AD%D9%84%D8%A9%20%D9%85%D8%B9%20%D8%AF%D8%B1%D8%A8%D9%83" target="_blank" rel="noopener">واتساب</a>
 </nav>
 
-<script src="/js/i18n.js?v=28"></script>
-  <script src="/js/main.js?v=27"></script>
+<script src="/js/i18n.js?v=29"></script>
+  <script src="/js/main.js?v=28"></script>
 <script src="/js/trip-calculator.js?v=3"></script>
 </body>
 </html>

@@ -345,6 +345,9 @@ function applyLang(lang){
   var fNameEl = document.getElementById("fName");
   if (fNameEl) fNameEl.setAttribute("placeholder",
     (lang === "en") ? "e.g. Mohammed Abdullah" : "مثال: محمد عبدالله");
+  var fPickupEl = document.getElementById("fPickupNote");
+  if (fPickupEl) fPickupEl.setAttribute("placeholder",
+    (lang === "en") ? "e.g. Main hotel gate, Al Aziziyah district" : "مثال: بوابة الفندق الرئيسية، حي العزيزية");
   ["fFromCustom","fToCustom"].forEach(function(id){
     var el = document.getElementById(id);
     if (el) el.setAttribute("placeholder",
@@ -360,6 +363,7 @@ function applyLang(lang){
   /* صفحة الحجز: ترجمة شريط المسار المختار وملخص الرحلة مع اللغة */
   if (typeof window.setRouteChip === "function") window.setRouteChip();
   if (typeof window.updateBookSummary === "function") window.updateBookSummary();
+  if (typeof window.updateLocUI === "function") window.updateLocUI();
 }
 var _lt = document.getElementById("langToggle");
 if (_lt) _lt.addEventListener("click", function(){
@@ -449,6 +453,62 @@ window.updateBookSummary = updateSummary;
 updateSummary();
 updateBookPhoto();
 
+/* موقع الالتقاط الاختياري: يُطلب فقط عند ضغط الزر، ويُرفق رابطه برسالة واتساب فقط */
+var pickupLoc = null, locState = "idle", locErrKind = "";
+function locText(ar, en){ return currentLang === "en" ? en : ar; }
+function renderLoc(){
+  var btn = document.getElementById("locBtn"), btnText = document.getElementById("locBtnText"),
+      status = document.getElementById("locStatus"), actions = document.getElementById("locActions");
+  if (!btn || !status) return;
+  btn.disabled = (locState === "loading");
+  btn.classList.toggle("loc-ok", locState === "ok");
+  if (actions) actions.hidden = (locState !== "ok");
+  if (locState === "loading") {
+    btnText.textContent = locText("جارٍ تحديد موقعك…", "Locating you…");
+    status.textContent = locText("اسمح للمتصفح بالوصول إلى موقعك عشان نحدده.", "Please allow the browser to access your location.");
+    status.className = "loc-status";
+  } else if (locState === "ok") {
+    btnText.textContent = locText("تم إرفاق موقعك", "Your location is attached");
+    status.textContent = locText("تم تحديد موقعك وسيُرفق رابطه مع رسالة الحجز. تقدر تحدّثه أو تزيله في أي وقت قبل الإرسال.",
+      "Your location is set and its link will be attached to the booking message. You can update or remove it any time before sending.");
+    status.className = "loc-status loc-status-ok";
+  } else if (locState === "err") {
+    btnText.textContent = locText("إرسال موقعي الحالي", "Send my current location");
+    status.textContent = (locErrKind === "denied")
+      ? locText("ما قدرنا نوصل لموقعك لأن إذن الموقع مرفوض. فعّل إذن الموقع من إعدادات المتصفح ثم جرّب مرة ثانية، أو اكتب مكان الالتقاط في الخانة تحت — وحجزك يكمل طبيعي بدون الموقع.",
+          "We could not access your location because permission was denied. Enable location permission in your browser settings and try again, or type your pickup place in the box below — your booking works fine without it.")
+      : locText("ما قدرنا نحدد موقعك الآن. جرّب مرة ثانية، أو اكتب مكان الالتقاط في الخانة تحت — وحجزك يكمل طبيعي بدون الموقع.",
+          "We could not determine your location right now. Try again, or type your pickup place in the box below — your booking works fine without it.");
+    status.className = "loc-status loc-status-err";
+  } else {
+    btnText.textContent = locText("إرسال موقعي الحالي", "Send my current location");
+    status.textContent = "";
+    status.className = "loc-status";
+  }
+}
+window.updateLocUI = renderLoc;
+function requestLoc(){
+  if (!("geolocation" in navigator)) { locState = "err"; locErrKind = "other"; renderLoc(); return; }
+  locState = "loading"; renderLoc();
+  navigator.geolocation.getCurrentPosition(function(pos){
+    pickupLoc = { lat: pos.coords.latitude.toFixed(6), lng: pos.coords.longitude.toFixed(6) };
+    locState = "ok"; renderLoc();
+  }, function(err){
+    pickupLoc = null; locState = "err";
+    locErrKind = (err && err.code === 1) ? "denied" : "other";
+    renderLoc();
+  }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+}
+var locBtnEl = document.getElementById("locBtn");
+if (locBtnEl) locBtnEl.addEventListener("click", requestLoc);
+var locUpdEl = document.getElementById("locUpdate");
+if (locUpdEl) locUpdEl.addEventListener("click", requestLoc);
+var locRemEl = document.getElementById("locRemove");
+if (locRemEl) locRemEl.addEventListener("click", function(){
+  pickupLoc = null; locState = "idle"; renderLoc();
+});
+renderLoc();
+
 document.getElementById("bookForm").addEventListener("submit", function(e){
   e.preventDefault();
   var v = function(id){ return document.getElementById(id).value.trim(); };
@@ -490,6 +550,9 @@ document.getElementById("bookForm").addEventListener("submit", function(e){
     "نوع الرحلة: " + type
   ];
   if (route) lines.push("المسار المطلوب: " + route);
+  var pickupNote = v("fPickupNote");
+  if (pickupNote) lines.push("مكان الالتقاط: " + pickupNote);
+  if (pickupLoc) lines.push("موقع الالتقاط: https://www.google.com/maps?q=" + pickupLoc.lat + "," + pickupLoc.lng);
   window.open(waLink(lines.join("\n")), "_blank");
 });
 })();
