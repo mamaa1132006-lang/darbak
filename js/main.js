@@ -79,7 +79,7 @@ function carSrcset(img){
 /* ── 3) عرض المحتوى ── */
 if (document.getElementById("routesGrid")) document.getElementById("routesGrid").innerHTML = ROUTES.map(function(r, i){
   var ic = (i === ROUTES.length - 1) ? ICONS.pin : (r.indexOf("مطار") > -1 ? ICONS.plane : ICONS.swap);
-  return '<article class="card route">' +
+  return '<article class="card route' + (i === ROUTES.length - 1 ? ' route-custom' : '') + '">' +
     '<div class="r-top"><span class="icon-box">' + ic + '</span><h3>' + r + '</h3></div>' +
     '<p>سيارة VIP حديثة 2026 مع سائق محترف — السعر متفق عليه مسبقًا.</p>' +
     '<div class="r-actions">' +

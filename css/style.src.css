@@ -860,3 +860,15 @@ html[dir="ltr"] .fx-hotels .hotel-group h2::after{transform-origin:left}
   .g-box::after{transform:none;transition:none}
 }
 .g-box:not(:has(h3)) .g-chunk:first-child{padding-inline-end:54px}
+
+/* مسار مخصص: صندوق بيج ملفت عكس الصناديق الكحلية في «احجز رحلتك الآن» */
+.route.route-custom{background:linear-gradient(160deg,#f0e2c8,#e2cda6);color:var(--dark);border:2px solid var(--beige);box-shadow:0 14px 30px -14px rgba(122,92,62,.55)}
+.route.route-custom h3{color:var(--navy)}
+.route.route-custom p{color:var(--brown-d);font-weight:700}
+.route.route-custom .icon-box{background:var(--navy);color:#e8c96a}
+.route.route-custom .r-book{background:var(--navy);color:#fff}
+.route.route-custom .r-book:hover{background:var(--navy-deep);color:#fff}
+.route.route-custom .r-wa{background:#0e7a3a;color:#fff}
+.route.route-custom .r-wa:hover{background:#0b6530;color:#fff}
+.fx-home .route.route-custom::before{background:repeating-linear-gradient(90deg,var(--gold-2) 0 10px,rgba(169,134,29,0) 10px 20px)}
+.fx-home .route.route-custom::after{background:var(--gold-2);box-shadow:0 0 0 4px rgba(169,134,29,.25)}
