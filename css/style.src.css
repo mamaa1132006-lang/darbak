@@ -914,3 +914,13 @@ html[dir="ltr"] .fx-hotels .hotel-group h2::after{transform-origin:left}
 .grid-fleet .car .photo img{width:100%;height:auto;aspect-ratio:1600/1142;object-fit:contain;object-position:center;display:block;background:#e9edf0}
 .fx-route .page-photo{animation:fxRise .7s ease both}
 @media(prefers-reduced-motion:reduce){.fx-route .page-photo{animation:none}}
+
+/* عناوين مجموعات القائمة الجانبية */
+.drawer nav .drawer-group{font-size:.8rem;font-weight:800;color:var(--brown);padding:16px 14px 3px;border-top:1px solid var(--line);margin-top:8px}
+.drawer nav .drawer-group:first-of-type{border-top:0;margin-top:0}
+
+@media(max-width:640px){footer.site .cols{gap:14px 16px;padding:18px 0 10px}footer.site a{padding:4px 0}}
+
+/* شريط السيارات الكحلي مثل أقسام الرئيسية */
+.sec-navy{background:var(--navy);border-block:3px solid var(--gold)}
+.sec-navy .sec-head h2{color:#fff}

@@ -1858,4 +1858,11 @@ var I18N = {
   "توصيل مطار جدة إلى مكة: دليل كامل":"Jeddah Airport to Makkah transfer: full guide",
   "الاستقبال والصالات ووقت الطريق إلى فندقك.":"Pickup, terminals and road time to your hotel.",
   "أي مطار أنسب لوصولك إلى مكة؟":"Which airport suits your arrival to Makkah?",
+  /* عناوين مجموعات القائمة والتذييل */
+  "المسارات الرئيسية":"Main Routes",
+  "الأسطول والفنادق":"Fleet & Hotels",
+  "المزيد":"More",
+  "المسارات والمدن":"Routes & Cities",
+  "خدماتنا":"Our Services",
+  "تواصل ومعلومات":"Contact & Information",
 };
