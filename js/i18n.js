@@ -58,7 +58,7 @@ var PAGES_EN = {
   "vip-fleet-guide": {title:"VIP Car Fleet: Which Car Suits Your Family?",
            desc:"When you book private transport from Jeddah airport to Makkah, or from Makkah to Madinah, the first question that comes to mind is: which car should I…"},
   "umrah-transfer-step-by-step": {title:"Umrah Pilgrim Transfer Step by Step 2026: From the Airport to Your Hotel | Darbak Transport",
-           desc:"Umrah pilgrim transfer from Jeddah Airport to your hotel in Makkah, step by step: arrivals-hall pickup, flight tracking, choosing the right car and road time, with WhatsApp booking and a fare agreed in advance with no hidden fees."},
+           desc:"Umrah pilgrim transfer from Jeddah Airport to your hotel in Makkah, step by step: arrivals-hall pickup, flight tracking, choosing the right car and road time, with a private-driver pickup, WhatsApp booking and direct drop-off at your hotel door."},
   "choose-car-with-driver": {title:"How to Choose a Car with a Driver for Your Family 2026: Sedan, SUV or Van | Darbak Transport",
            desc:"A car with a driver for your family across Saudi Arabia — Jeddah, Makkah, Madinah, Taif, Riyadh, Dammam, Abha and Yanbu: how to choose between a sedan, an SUV and a van by passenger numbers, luggage and road length, from Darbak’s fleet of 11 private cars with a driver."},
   "jeddah-terminals": {title:"Jeddah Airport Terminals Guide: Which Terminal Will Your Driver Meet You At?",
