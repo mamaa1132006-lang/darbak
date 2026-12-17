@@ -721,6 +721,45 @@ document.getElementById("bookForm").addEventListener("submit", function(e){
       reveal(".field", null, 40);
     }
     if (type === "contact") reveal(".contact-cards .card", "fx-rv-s", 70);
-    if (type === "legal") reveal(".legal h2", null, 0);
+    if (type === "legal") {
+      var legalLinks = {};
+      document.querySelectorAll(".legal-toc a[href^='#']").forEach(function(a){
+        legalLinks[a.getAttribute("href").slice(1)] = a;
+      });
+      var legalSpy = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (!e.isIntersecting) return;
+          Object.keys(legalLinks).forEach(function(k){ legalLinks[k].classList.remove("fx-cur"); });
+          document.querySelectorAll(".legal-box.fx-cur").forEach(function(b){ b.classList.remove("fx-cur"); });
+          var link = legalLinks[e.target.id];
+          if (link) link.classList.add("fx-cur");
+          e.target.classList.add("fx-cur");
+        });
+      }, { rootMargin: "-15% 0px -70% 0px" });
+      Object.keys(legalLinks).forEach(function(id){
+        var sec = document.getElementById(id);
+        if (sec) legalSpy.observe(sec);
+      });
+    }
   }
+  var umrahFlow = document.querySelector(".umrah-flow");
+  if (umrahFlow) {
+    var uTick = false;
+    function umrahFill(){
+      uTick = false;
+      var r = umrahFlow.getBoundingClientRect();
+      var p = (window.innerHeight * 0.62 - r.top) / Math.max(1, r.height);
+      umrahFlow.style.setProperty("--umrah-p", Math.min(1, Math.max(0, p)).toFixed(4));
+    }
+    window.addEventListener("scroll", function(){
+      if (!uTick) { uTick = true; requestAnimationFrame(umrahFill); }
+    }, { passive: true });
+    window.addEventListener("resize", umrahFill, { passive: true });
+    umrahFill();
+    var stationSpy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ e.target.classList.toggle("fx-on", e.isIntersecting || e.boundingClientRect.top < window.innerHeight * 0.62); });
+    }, { rootMargin: "-20% 0px -55% 0px" });
+    umrahFlow.querySelectorAll(".umrah-box").forEach(function(b){ stationSpy.observe(b); });
+  }
+
 })();

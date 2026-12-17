@@ -948,6 +948,7 @@ var I18N = {
   "جميع مقالات دربك":"all Darbak articles",
   "أسطول سيارات دربك":"Darbak car fleet",
   /* مقال: umrah-transfer-step-by-step */
+  "نقل المعتمرين خطوة بخطوة":"Umrah Transfer Step by Step",
   "نقل المعتمرين خطوة بخطوة: من الاستقبال بالمطار إلى الفندق":"Umrah Pilgrim Transfer Step by Step: From Airport Pickup to Your Hotel",
   "نقل المعتمرين يبدأ قبل أن تهبط الطائرة، لا بعد الخروج من صالة الوصول. فعندما ترتّب استقبال مطار جدة مسبقًا، وتجهّز تفاصيل رحلتك وفندقك وعدد مرافقيك وحقائبك، تتحول أول ساعة في رحلة العمرة من بحثٍ وانتظار إلى انتقال هادئ من باب الصالة إلى باب الفندق. في هذا الدليل نمشي مع ضيوف الرحمن خطوة بخطوة: ماذا تجهّز قبل السفر، وكيف تؤكد الحجز، وأين تلتقي بالسائق، وكم يستغرق الطريق إلى مكة، وماذا تفعل عند الوصول إلى الفندق.":"Umrah pilgrim transfer begins before your plane lands, not after you leave the arrivals hall. When you arrange your Jeddah airport pickup in advance and prepare your flight details, hotel, party size and luggage, the first hour of your Umrah trip turns from searching and waiting into a calm ride from the terminal door to your hotel door. In this guide we walk with the Guests of the Most Merciful step by step: what to prepare before travel, how to confirm your booking, where you meet the driver, how long the road to Makkah takes, and what to do when you reach the hotel.",
   "نقل المعتمرين":"Umrah Pilgrim Transfer",
