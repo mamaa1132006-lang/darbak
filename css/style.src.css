@@ -946,3 +946,32 @@ html[dir="ltr"] .fx-hotels .hotel-group h2::after{transform-origin:left}
 /* زر القائمة: ضبط ترويسة الجوال حتى لا يُقص الشعار */
 @media(max-width:560px){header.site .wrap{gap:8px;padding-inline:10px}.menu-btn{height:48px;padding:0 13px;gap:8px}.mb-label{font-size:.9rem}.logo{gap:7px}.logo-img{width:44px;height:44px}.logo b{font-size:1rem}.btn-book{padding:10px 14px;font-size:.92rem}}
 @media(max-width:768px){.drawer-head{display:none}}
+
+/* لوحة القائمة الاحترافية: عائمة كحلية بحواف دائرية، وزر القائمة على كل المقاسات */
+nav.main{display:none!important}
+.menu-btn{display:inline-flex!important}
+.btn-book{margin-inline-start:auto}
+.drawer-overlay{background:rgba(18,28,38,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.drawer{top:96px;bottom:14px;inset-inline-start:14px;width:min(372px,calc(100vw - 28px));border-radius:26px;border:1.5px solid rgba(201,162,39,.55);background:linear-gradient(165deg,#2c3e50,#1c2733 70%);color:#fff;box-shadow:0 0 0 1px rgba(201,162,39,.18),0 24px 60px -18px rgba(18,28,38,.65);padding-top:0!important;scrollbar-width:thin}
+.drawer-head{display:flex;padding:18px 20px 14px;border-bottom:1px solid rgba(201,162,39,.28)}
+.drawer-head b{color:#fff}
+.drawer-head small{color:#c8d3dd}
+.drawer-close{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(201,162,39,.7);background:rgba(255,255,255,.06);color:#fff;transition:transform .25s ease,background .25s ease}
+.drawer-close:hover{background:rgba(201,162,39,.2);transform:rotate(90deg)}
+.drawer nav{padding:14px 14px 8px;gap:2px}
+.drawer nav a{color:#eef2f6;font-size:1rem;padding:11px 14px;border-radius:13px;transition:background .2s ease,transform .2s ease,color .2s ease}
+.drawer nav a:hover{background:rgba(201,162,39,.14);color:#fff;transform:translateX(-4px)}
+html[dir="ltr"] .drawer nav a:hover{transform:translateX(4px)}
+.drawer nav a.on{background:rgba(201,162,39,.2);color:#fff;box-shadow:inset 3px 0 0 var(--gold)}
+html[dir="rtl"] .drawer nav a.on{box-shadow:inset -3px 0 0 var(--gold)}
+.drawer nav a .arr{color:var(--gold)}
+.drawer-group{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:.8rem;font-weight:800;letter-spacing:.4px;padding:16px 14px 7px}
+.drawer-group::after{content:"";flex:1;height:1px;background:linear-gradient(to left,rgba(201,162,39,.55),transparent)}
+html[dir="ltr"] .drawer-group::after{background:linear-gradient(to right,rgba(201,162,39,.55),transparent)}
+.drawer-foot{padding:14px 18px 18px;border-top:1px solid rgba(201,162,39,.28)}
+.drawer-foot .btn{background:linear-gradient(160deg,#d9b64a,var(--gold));color:#1c2733;border-radius:999px;padding:13px}
+@keyframes drawerItem{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.drawer.open nav>*{animation:drawerItem .38s ease both}
+.drawer.open nav>*:nth-child(2){animation-delay:.03s}.drawer.open nav>*:nth-child(3){animation-delay:.06s}.drawer.open nav>*:nth-child(4){animation-delay:.09s}.drawer.open nav>*:nth-child(5){animation-delay:.12s}.drawer.open nav>*:nth-child(6){animation-delay:.15s}.drawer.open nav>*:nth-child(7){animation-delay:.18s}.drawer.open nav>*:nth-child(8){animation-delay:.21s}.drawer.open nav>*:nth-child(n+9){animation-delay:.24s}
+@media(min-width:769px){.drawer{width:400px}}
+@media (prefers-reduced-motion:reduce){.drawer.open nav>*{animation:none}.drawer-close{transition:none}}

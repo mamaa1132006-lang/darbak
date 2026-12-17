@@ -305,9 +305,8 @@ function setDrawer(open){
   document.body.style.overflow = open ? "hidden" : "";
   if (open) {
     var hdr = document.querySelector("header.site");
-    if (hdr) drawer.style.paddingTop = Math.max(0, hdr.getBoundingClientRect().bottom) + "px";
-    var firstLink = drawer.querySelector("nav a");
-    if (firstLink) firstLink.focus();
+    if (hdr) drawer.style.top = (Math.max(0, hdr.getBoundingClientRect().bottom) + 10) + "px";
+    drawerBtn.focus();
   }
 }
 if (menuBtn) menuBtn.addEventListener("click", function(){ setDrawer(!drawer.classList.contains("open")); });
