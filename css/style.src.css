@@ -804,3 +804,4 @@ html[dir="ltr"] .fx-hotels .hotel-group h2::after{transform-origin:left}
   .fx-home .fx-steps-grid .why p{font-size:.85rem;line-height:1.68}
 }
 .fx-home .fx-steps-grid .why{overflow:visible}
+@media(max-width:640px){footer.site .foot-col a[href^="mailto:"]{font-size:.78rem;letter-spacing:-.2px}}
