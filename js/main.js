@@ -303,9 +303,14 @@ function setDrawer(open){
   drawer.inert = !open;
   menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
   document.body.style.overflow = open ? "hidden" : "";
-  if (open) drawerBtn.focus();
+  if (open) {
+    var hdr = document.querySelector("header.site");
+    if (hdr) drawer.style.paddingTop = Math.max(0, hdr.getBoundingClientRect().bottom) + "px";
+    var firstLink = drawer.querySelector("nav a");
+    if (firstLink) firstLink.focus();
+  }
 }
-if (menuBtn) menuBtn.addEventListener("click", function(){ setDrawer(true); });
+if (menuBtn) menuBtn.addEventListener("click", function(){ setDrawer(!drawer.classList.contains("open")); });
 drawerBtn.addEventListener("click", function(){ setDrawer(false); });
 overlay.addEventListener("click", function(){ setDrawer(false); });
 document.addEventListener("keydown", function(e){ if (e.key === "Escape" && drawer.classList.contains("open")) setDrawer(false); });

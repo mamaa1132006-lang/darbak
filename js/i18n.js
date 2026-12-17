@@ -1865,4 +1865,5 @@ var I18N = {
   "المسارات والمدن":"Routes & Cities",
   "خدماتنا":"Our Services",
   "تواصل ومعلومات":"Contact & Information",
+  "القائمة":"Menu",
 };

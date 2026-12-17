@@ -120,7 +120,7 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;str
 .lang-btn:hover{background:var(--gold)}
 .lang-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:560px){.tb-ic{width:32px;height:32px;padding:8px}.tb-group{gap:5px}}
-header.site{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--line)}
+header.site{position:sticky;top:0;z-index:95;background:var(--surface);border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
 .logo-img{width:clamp(50px,7vw,64px);height:clamp(50px,7vw,64px);border-radius:50%;object-fit:cover;background:#fff;border:2px solid var(--beige);box-shadow:var(--shadow);flex:none}
@@ -145,9 +145,28 @@ nav.main a.on{color:var(--ink);background:var(--gold-soft);box-shadow:inset 0 -3
 }
 
 /* القائمة الجانبية المنزلقة */
-.menu-btn{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;cursor:pointer;padding:0}
-.menu-btn:hover{background:var(--beige-soft);color:var(--beige-d)}
-.menu-btn svg{width:24px;height:24px}
+/* زر القائمة: كبسولة كحلية بحد ذهبي، خطوط تتحول إلى إغلاق عند الفتح */
+.menu-btn{display:inline-flex;align-items:center;gap:10px;height:50px;flex:none;padding:0 18px;border:1.5px solid var(--gold);border-radius:999px;background:linear-gradient(160deg,#34495e,#1c2733);color:#fff;cursor:pointer;box-shadow:0 0 0 1px rgba(201,162,39,.25),0 3px 8px rgba(28,39,51,.28),0 10px 22px -12px rgba(28,39,51,.55);transition:transform .25s ease,box-shadow .25s ease,background .3s ease,color .3s ease;-webkit-tap-highlight-color:transparent}
+.menu-btn:hover{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(201,162,39,.45),0 5px 12px rgba(28,39,51,.3),0 14px 26px -12px rgba(28,39,51,.6)}
+.menu-btn:active{transform:scale(.96)}
+.menu-btn:focus-visible{outline:3px solid var(--gold-soft);outline-offset:2px}
+.mb-lines{position:relative;width:23px;height:17px;flex:none}
+.mb-lines i{position:absolute;inset-inline-start:0;height:2.6px;border-radius:99px;background:#fff;transition:transform .32s cubic-bezier(.65,0,.35,1),opacity .2s ease,width .3s ease,background .3s ease}
+.mb-lines i:nth-child(1){top:0;width:23px}
+.mb-lines i:nth-child(2){top:7.2px;width:15px;background:var(--gold)}
+.mb-lines i:nth-child(3){top:14.4px;width:23px}
+.menu-btn:hover .mb-lines i:nth-child(2){width:23px}
+.mb-label{font:inherit;font-weight:800;font-size:.98rem;line-height:1;letter-spacing:.2px}
+.menu-btn[aria-expanded="true"]{background:#fff;color:var(--ink)}
+.menu-btn[aria-expanded="true"] .mb-lines i{background:var(--ink)}
+.menu-btn[aria-expanded="true"] .mb-lines i:nth-child(1){transform:translateY(7.2px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] .mb-lines i:nth-child(2){opacity:0;transform:scaleX(0)}
+.menu-btn[aria-expanded="true"] .mb-lines i:nth-child(3){transform:translateY(-7.2px) rotate(-45deg)}
+@media(max-width:400px){.menu-btn{height:48px;padding:0 14px;gap:8px}.mb-label{font-size:.9rem}}
+@media (prefers-reduced-motion:reduce){.menu-btn,.mb-lines i{transition:none}}
+@media(max-width:480px){.logo b{font-size:1.08rem;white-space:nowrap}.logo small{display:none}}
+@media(max-width:768px){.drawer-head{display:none}}
+
 .drawer-overlay{position:fixed;inset:0;z-index:80;background:rgba(34,49,64,.55);opacity:0;pointer-events:none;transition:opacity .3s ease}
 .drawer-overlay.show{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;z-index:90;width:min(320px,86vw);background:var(--surface);color:var(--ink);box-shadow:0 0 40px rgba(0,0,0,.25);transform:translateX(-105%);transition:transform .32s ease;display:flex;flex-direction:column;overflow-y:auto}
@@ -924,3 +943,6 @@ html[dir="ltr"] .fx-hotels .hotel-group h2::after{transform-origin:left}
 /* شريط السيارات الكحلي مثل أقسام الرئيسية */
 .sec-navy{background:var(--navy);border-block:3px solid var(--gold)}
 .sec-navy .sec-head h2{color:#fff}
+/* زر القائمة: ضبط ترويسة الجوال حتى لا يُقص الشعار */
+@media(max-width:560px){header.site .wrap{gap:8px;padding-inline:10px}.menu-btn{height:48px;padding:0 13px;gap:8px}.mb-label{font-size:.9rem}.logo{gap:7px}.logo-img{width:44px;height:44px}.logo b{font-size:1rem}.btn-book{padding:10px 14px;font-size:.92rem}}
+@media(max-width:768px){.drawer-head{display:none}}
