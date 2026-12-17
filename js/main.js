@@ -530,7 +530,7 @@ document.getElementById("bookForm").addEventListener("submit", function(e){
 /* ── 11) حركات حسب نوع الصفحة: رئيسية / مسارات / مقالات / فهرس مقالات ── */
 (function(){
   var path = window.location.pathname;
-  var routes = ["jeddah-to-makkah","makkah-to-madinah","taif-airport-transfer","hajj-umrah-transport","saudi-arabia-transport","riyadh-transport","dammam-transport","abha-transport","yanbu-transport"];
+  var routes = ["jeddah-to-makkah","makkah-to-madinah","taif-airport-transfer","hajj-umrah-transport","saudi-arabia-transport","riyadh-transport","dammam-transport","abha-transport","yanbu-transport","umrah-pilgrim-transport","madinah-airport-transfer"];
   var type = null;
   routes.forEach(function(r){ if (path.indexOf("/" + r + "/") !== -1) type = "route"; });
   if (/\/articles\/[^/]+\//.test(path)) type = "article";

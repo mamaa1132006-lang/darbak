@@ -312,6 +312,8 @@ var I18N = {
   "كيف تتم رحلتك من مطار الطائف إلى مكة؟":"How does your trip from Taif airport to Makkah work?",
   "كيف تحجز نقل الحج أو العمرة؟":"How do you book Hajj or Umrah transport?",
   "سيارات مناسبة لهذا المسار":"Cars suited to this route",
+  "مكة المكرمة — نوصلك إلى باب فندقك قرب الحرم":"Makkah — we take you to your hotel door near the Haram",
+  "المدينة المنورة — من مطار الأمير محمد بن عبدالعزيز إلى الحرم وفندقك":"Madinah — from Prince Mohammad bin Abdulaziz Airport to the Haram and your hotel",
   "سيارات مناسبة للحجاج والمعتمرين":"Cars suited to pilgrims and Umrah visitors",
   "أسئلة شائعة عن توصيل مطار جدة إلى مكة":"FAQs about Jeddah airport to Makkah transfers",
   "أسئلة شائعة عن النقل بين مكة والمدينة":"FAQs about Makkah to Madinah transport",

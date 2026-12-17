@@ -906,3 +906,11 @@ html[dir="ltr"] .fx-hotels .hotel-group h2::after{transform-origin:left}
 .g-box.legal-box .g-chunk:first-child,.g-box.umrah-box .g-chunk:first-child{padding-inline-end:0}
 .article .umrah-box h2::after{content:none}
 .legal-box .g-chunk,.umrah-box .g-chunk{text-wrap:wrap}
+
+/* صور الصفحات الجديدة: صورة رئيسية بتعليق + سيارات كاملة دون قص */
+.page-photo{max-width:920px;margin:0 auto 34px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border-bottom:4px solid var(--gold);background:var(--navy)}
+.page-photo img{width:100%;height:auto;object-fit:contain;display:block}
+.page-photo figcaption{background:var(--navy);color:#e8edf1;text-align:center;font-weight:700;font-size:.95rem;padding:12px 16px}
+.grid-fleet .car .photo img{width:100%;height:auto;aspect-ratio:1600/1142;object-fit:contain;object-position:center;display:block;background:#e9edf0}
+.fx-route .page-photo{animation:fxRise .7s ease both}
+@media(prefers-reduced-motion:reduce){.fx-route .page-photo{animation:none}}
