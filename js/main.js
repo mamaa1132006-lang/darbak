@@ -572,6 +572,7 @@ document.getElementById("bookForm").addEventListener("submit", function(e){
   window.addEventListener("scroll", function(){
     if (!sweepTick) { sweepTick = true; requestAnimationFrame(sweep); }
   }, { passive: true });
+  reveal(".g-box", null, 55); /* صناديق المحطات: مكوّن مشترك واحد لكل الصفحات */
   if (type === "route") {
     var heroWrap = document.querySelector(".page-hero .wrap");
     if (heroWrap) {

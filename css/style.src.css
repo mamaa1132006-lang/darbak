@@ -805,3 +805,58 @@ html[dir="ltr"] .fx-hotels .hotel-group h2::after{transform-origin:left}
 }
 .fx-home .fx-steps-grid .why{overflow:visible}
 @media(max-width:640px){footer.site .foot-col a[href^="mailto:"]{font-size:.78rem;letter-spacing:-.2px}}
+
+/* ══════════════════════════════════════════════════════════
+   12) صناديق المحطات 2026-12-17 — النص الكثيف مقسمًا «حط حط حط»
+   كل فكرة صندوق بعنوان كبير، وكل جملة قطعة مستقلة بعلامة ذهبية.
+   مكوّن واحد مشترك لكل الصفحات، حركة خفيفة واحدة عبر JS المشترك.
+   ══════════════════════════════════════════════════════════ */
+.g-flow{display:grid;grid-template-columns:1fr;gap:16px;max-width:960px;margin:0 auto;counter-reset:gbox}
+.g-box{position:relative;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 24px 18px;box-shadow:0 1px 0 rgba(201,162,39,.18),0 10px 24px -14px rgba(44,62,80,.28),0 26px 44px -30px rgba(44,62,80,.35);counter-increment:gbox}
+.sec:not(.sec-alt) .g-box{background:var(--bg-soft)}
+.g-box::before{content:counter(gbox,decimal-leading-zero);position:absolute;top:18px;inset-inline-end:18px;display:grid;place-items:center;width:42px;height:42px;padding:0;box-sizing:border-box;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:800;font-size:.95rem;font-variant-numeric:tabular-nums;box-shadow:0 0 0 5px var(--gold-soft)}
+.g-box::after{content:"";position:absolute;top:0;inset-inline:22px;height:4px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--beige),var(--gold),var(--beige));transform:scaleX(.35);opacity:.75;transition:transform .8s ease}
+.g-box.fx-in::after{transform:scaleX(1);opacity:1}
+.g-box h3{font-size:clamp(1.28rem,3.6vw,1.55rem);font-weight:800;color:var(--navy);line-height:1.4;margin:0 0 14px;padding-inline-end:52px;text-wrap:balance}
+.g-chunks{display:grid;gap:2px}
+.g-chunk{position:relative;margin:0;padding:7px 0 7px;padding-inline-start:20px;color:var(--ink-2);line-height:1.85;font-size:.99rem;text-wrap:pretty}
+.g-chunk::before{content:"";position:absolute;inset-inline-start:2px;top:1.05em;width:8px;height:8px;border-radius:50%;background:var(--beige);box-shadow:0 0 0 3px var(--beige-soft)}
+.g-chunk.g-lead{color:var(--ink);font-weight:700;font-size:1.04rem}
+.g-chunk.g-lead::before{background:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
+.g-head{margin-top:48px}
+@media(min-width:900px){
+  .g-flow{grid-template-columns:1fr 1fr;gap:18px}
+  .g-box:not(:has(h3)){grid-column:1/-1}
+  .g-box:last-child:nth-child(odd){grid-column:1/-1}
+}
+/* خطوات «كيف تحجز/كيف تتم رحلتك»: أرقام وعناوين أكبر، صندوق واحد في الصف على الجوال */
+.steps .step{padding:28px 22px 22px}
+.steps .step b{width:54px;height:54px;font-size:1.3rem;margin-bottom:12px}
+.steps .step h3{font-size:1.22rem;margin-bottom:6px}
+.steps .step p{line-height:1.8}
+@media(max-width:640px){
+  .wrap{padding:0 20px}
+  .g-flow{gap:14px}
+  .g-box{padding:24px 20px 16px;border-radius:16px}
+  .g-box::before{top:16px;inset-inline-end:16px;width:38px;height:38px;font-size:.88rem}
+  .g-box h3{padding-inline-end:46px}
+  .steps{grid-template-columns:1fr;gap:12px}
+}
+/* التواصل: بطاقة الشكاوى بنفس حشوة البطاقات، ومسافات مريحة لا التصاق بالحواف */
+.contact-wide{padding:26px 24px;display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.contact-wide .c-head{display:flex;align-items:center;gap:12px}
+.contact-wide .c-head .icon-box{margin:0}
+.contact-wide h2{font-size:1.17rem;margin:0}
+.contact-wide p{margin:0}
+.contact-wide ul{margin:0;padding-inline-start:20px;display:grid;gap:6px;color:var(--ink-2);line-height:1.7}
+.contact-wide li::marker{color:var(--gold)}
+.contact-wide .c-links{display:grid;gap:8px;font-weight:700}
+.contact-cards{gap:16px}
+@media(max-width:640px){
+  .contact-cards .card,.contact-wide{padding:22px 20px}
+  .contact-cards{gap:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .g-box::after{transform:none;transition:none}
+}
+.g-box:not(:has(h3)) .g-chunk:first-child{padding-inline-end:54px}
