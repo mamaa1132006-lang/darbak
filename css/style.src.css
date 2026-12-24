@@ -1008,3 +1008,5 @@ html[dir="ltr"] .drawer-group::after{background:linear-gradient(to right,rgba(20
 .loc-remove{border-color:#e3b3b3;color:#a11}
 .loc-note{margin-top:16px}
 @media(max-width:640px){.loc-box{padding:16px 14px}.loc-btn{width:100%;justify-content:center}}
+
+.g-box table{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:.93rem}.g-box th{background:var(--navy);color:#fff;padding:10px 12px;text-align:start}.g-box td{border:1px solid var(--line);padding:10px 12px;color:var(--ink-2)}
